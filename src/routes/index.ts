@@ -3,6 +3,10 @@
  */
 import express from "express";
 import resourceRouter from "./_router";
+import { extractAndValidateAuthHeader } from "../helpers/auth_helper";
+import { register } from "../controllers/auth_controller";
+import { registerUserRules } from "../validations/user_validations";
+import { validateRequest } from "../middlewares/validate_request";
 const router = express.Router();
 
 /**
@@ -15,9 +19,9 @@ router.get("/", (_req, res) => {
 });
 
 /**
- * [EXAMPLE] /resource
+ * Register a user
  */
-// router.use('/resource', resourceRouter);
+router.post("/register", registerUserRules, validateRequest, register);
 
 /**
  * Catch-all route handler
@@ -28,7 +32,7 @@ router.use((req, res) => {
 		status: "fail",
 		data: {
 			message: `Cannot ${req.method} ${req.path}`,
-		}
+		},
 	});
 });
 
