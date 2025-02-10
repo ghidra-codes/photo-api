@@ -6,8 +6,8 @@ import { Request, Response } from "express";
 import { handlePrismaError } from "../exceptions/prisma";
 import prisma from "../prisma";
 import { getUserById } from "../services/user_services";
-import { createPhoto, getPhoto, getPhotos } from "../services/photo_services";
-import { CreatePhoto } from "../types/photo.types";
+import { createPhoto, getPhoto, getPhotos, updatePhoto } from "../services/photo_services";
+import { CreatePhoto, UpdatePhoto } from "../types/photo.types";
 import { matchedData } from "express-validator";
 
 // Create a new debug instance
@@ -52,9 +52,6 @@ export const show = async (req: Request, res: Response) => {
 		return;
 	}
 
-	console.log("User ID:", req.user.id);
-	console.log("Photo ID:", photoId);
-
 	try {
 		const photo = await getPhoto(photoId, req.user.id);
 
@@ -63,7 +60,7 @@ export const show = async (req: Request, res: Response) => {
 			data: photo,
 		});
 	} catch (err) {
-		debug("Error when trying to get authenticated user %d Photo: %O", err);
+		debug("Error when trying to get authenticated user %d Photo: %O", req.user.email, err);
 		const { status_code, body } = handlePrismaError(err);
 		res.status(status_code).send(body);
 	}
@@ -83,7 +80,7 @@ export const store = async (req: Request, res: Response) => {
 		const photo = await createPhoto(validatedData, req.user.id);
 		res.status(201).send({ status: "success", data: photo });
 	} catch (err) {
-		debug("Error when trying to create a photo: %O", err);
+		debug("Error when trying to create photo: %O", err);
 		const { status_code, body } = handlePrismaError(err);
 		res.status(status_code).send(body);
 	}
@@ -92,7 +89,29 @@ export const store = async (req: Request, res: Response) => {
 /**
  * Update a resource
  */
-export const update = async (req: Request, res: Response) => {};
+export const update = async (req: Request, res: Response) => {
+	if (!req.user) {
+		throw new Error("Trying to access authenticated user but none exists. Did you remove authentication from this route? 🤬🤬🤬");
+	}
+
+	const photoId = Number(req.params.photoId);
+
+	if (isNaN(photoId)) {
+		res.status(400).send({ status: "fail", message: "That is not a valid photo ID" });
+		return;
+	}
+
+	const validatedData: UpdatePhoto = matchedData(req);
+
+	try {
+		const updatedPhoto = await updatePhoto(validatedData, req.user.id, photoId);
+		res.send({ status: "success", data: updatedPhoto });
+	} catch (err) {
+		debug("Error when trying to update photo: %O", err);
+		const { status_code, body } = handlePrismaError(err);
+		res.status(status_code).send(body);
+	}
+};
 
 /**
  * Delete a resource

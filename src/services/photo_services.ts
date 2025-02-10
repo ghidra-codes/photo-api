@@ -1,5 +1,5 @@
 import prisma from "../prisma";
-import { CreatePhoto } from "../types/photo.types";
+import { CreatePhoto, UpdatePhoto } from "../types/photo.types";
 
 export const getPhotos = (userId: number) => {
 	return prisma.photo.findMany({
@@ -24,5 +24,15 @@ export const createPhoto = (data: CreatePhoto, userId: number) => {
 			...data,
 			userId: userId,
 		},
+	});
+};
+
+export const updatePhoto = (data: UpdatePhoto, userId: number, photoId: number) => {
+	return prisma.photo.update({
+		where: {
+			id: photoId,
+			userId: userId,
+		},
+		data,
 	});
 };
