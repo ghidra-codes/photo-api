@@ -1,45 +1,113 @@
-import bcrypt from "bcrypt";
 import Debug from "debug";
 import { Request, Response } from "express";
-import { handlePrismaError } from "../exceptions/prisma";
+import jwt, { TokenExpiredError } from "jsonwebtoken";
 import { StringValue } from "ms";
-import prisma from "../prisma";
-import { RegisterUser } from "../types/auth.types";
-import { matchedData, validationResult } from "express-validator";
-import { registerUser } from "../services/user_services";
+import { matchedData } from "express-validator";
+import { getUserByEmail, getUserById } from "../services/user_services";
+import { getValidEnvVariable } from "../helpers/validate_env";
+import { JwtAccessTokenPayload, JwtRefreshTokenPayload } from "../types/jwt.types";
+import { isPasswordCorrect } from "../helpers/auth_utils";
 
 const debug = Debug("api-uppgift-1:auth_controller");
 
-const ACCESS_TOKEN_LIFETIME = (process.env.ACCESS_TOKEN_LIFETIME as StringValue) || "5min";
-const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET;
+const ACCESS_TOKEN_LIFETIME = (process.env.ACCESS_TOKEN_LIFETIME as StringValue) || "5m";
+const ACCESS_TOKEN_SECRET = getValidEnvVariable("ACCESS_TOKEN_SECRET");
 const REFRESH_TOKEN_LIFETIME = (process.env.REFRESH_TOKEN_LIFETIME as StringValue) || "1h";
-const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET;
-const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;
-
-if (!ACCESS_TOKEN_SECRET || !REFRESH_TOKEN_SECRET) {
-	debug("🛑 ACCESS_TOKEN_SECRET and REFRESH_TOKEN_SECRET variables are requisites for application to run");
-	console.error("❌ Missing required environment variable(s)");
-	console.error("Exiting application...");
-	process.exit(1);
+const REFRESH_TOKEN_SECRET = getValidEnvVariable("REFRESH_TOKEN_SECRET");
+interface LoginRequestBody {
+	email: string;
+	password: string;
 }
 
-export const register = async (req: Request, res: Response) => {
-	const validatedData: RegisterUser = matchedData(req);
+export const login = async (req: Request, res: Response) => {
+	const { email, password }: LoginRequestBody = matchedData(req);
 
-	debug(validatedData);
+	const user = await getUserByEmail(email);
 
-	const hashed_password = await bcrypt.hash(validatedData.password, SALT_ROUNDS);
+	if (!user || !(await isPasswordCorrect(password, user.password))) {
+		debug("Authorization failed for user %s", email);
+		res.status(401).send({ status: "fail", data: { message: "Authorization required" } });
+		return;
+	}
+
+	const payload: JwtAccessTokenPayload = {
+		id: user.id,
+		first_name: user.first_name,
+		last_name: user.last_name,
+		email: user.email,
+	};
+
+	const access_token = jwt.sign(payload, ACCESS_TOKEN_SECRET, {
+		expiresIn: ACCESS_TOKEN_LIFETIME,
+	});
+
+	const refresh_payload: JwtRefreshTokenPayload = {
+		id: user.id,
+	};
+
+	const refresh_token = jwt.sign(refresh_payload, REFRESH_TOKEN_SECRET, {
+		expiresIn: REFRESH_TOKEN_LIFETIME,
+	});
+
+	res.cookie("refresh_token", refresh_token, {
+		httpOnly: true,
+		sameSite: "strict",
+		path: "/refresh",
+	});
+
+	res.send({
+		status: "success",
+		data: {
+			access_token,
+		},
+	});
+};
+
+export const refresh = async (req: Request, res: Response) => {
+	const refresh_token: string | undefined = req.cookies.refresh_token;
+	if (!refresh_token) {
+		debug("No refresh token found in cookies 😢");
+		res.status(401).send({ status: "fail", data: { message: "Authorization required" } });
+		return;
+	}
+	let refresh_payload: JwtRefreshTokenPayload;
 
 	try {
-		const user = await registerUser({
-			...validatedData,
-			password: hashed_password,
-		});
-
-		res.status(201).send({ status: "success", data: user });
+		refresh_payload = jwt.verify(refresh_token, REFRESH_TOKEN_SECRET) as JwtRefreshTokenPayload;
 	} catch (err) {
-		debug("Error when trying to register user: %o %O", validatedData, err);
-		const { status_code, body } = handlePrismaError(err);
-		res.status(status_code).send(body);
+		debug("JWT Refresh Verify failed: %O", err);
+
+		if (err instanceof TokenExpiredError) {
+			res.status(401).send({ status: "fail", message: "Refresh token has expired" });
+			return;
+		}
+
+		res.status(401).send({ status: "fail", message: "Authorization denied" });
+		return;
 	}
+
+	const user = await getUserById(refresh_payload.id);
+	if (!user) {
+		debug("User with id %d does not exist", refresh_payload.id);
+		res.status(401).send({ status: "fail", data: { message: "Authorization required" } });
+		return;
+	}
+
+	const access_payload: JwtAccessTokenPayload = {
+		id: user.id,
+		first_name: user.first_name,
+		last_name: user.last_name,
+		email: user.email,
+	};
+
+	const access_token = jwt.sign(access_payload, ACCESS_TOKEN_SECRET, {
+		expiresIn: ACCESS_TOKEN_LIFETIME,
+	});
+
+	res.send({
+		status: "success",
+		data: {
+			access_token,
+		},
+	});
 };

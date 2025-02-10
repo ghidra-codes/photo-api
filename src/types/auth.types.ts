@@ -1,3 +1,6 @@
-import { User } from "@prisma/client";
-
-export type RegisterUser = Omit<User, "id">;
+export type AuthenticatedUser = {
+	id: number;
+	email: string;
+	first_name: string;
+	last_name: string;
+};
