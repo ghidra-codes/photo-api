@@ -11,7 +11,7 @@ import http from "http";
 const PORT = Number(process.env.PORT) || 3000;
 
 // Create a new debug instance
-const debug = Debug("prisma-boilerplate:server");
+const debug = Debug("api-uppgift-1:server");
 
 /**
  * Create HTTP server.

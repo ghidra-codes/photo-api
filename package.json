@@ -1,12 +1,12 @@
 {
-  "name": "fed24-api-prisma-boilerplate",
+  "name": "api-uppgift-1",
   "version": "1.0.0",
   "description": "",
   "main": "dist/server.js",
   "scripts": {
     "build": "env-cmd --silent bash scripts/build.sh",
     "build-app": "tsc",
-    "dev": "cross-env DEBUG=prisma-boilerplate:* nodemon server.ts",
+    "dev": "cross-env DEBUG=api-uppgift-1:* nodemon server.ts",
     "start": "node dist/server.js"
   },
   "prisma": {
@@ -33,6 +33,7 @@
   "dependencies": {
     "@prisma/client": "^5.8.1",
     "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "cross-env": "^7.0.3",
     "debug": "^4.3.4",
