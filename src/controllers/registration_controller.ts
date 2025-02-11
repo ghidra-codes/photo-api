@@ -6,10 +6,17 @@ import { RegisterUser } from "../types/user.types";
 import { registerUser } from "../services/user_services";
 import { handlePrismaError } from "../exceptions/prisma";
 
+// Create a new debug instance
 const debug = Debug("api-uppgift-1:registration_controller");
 
+// Get environment variable
 const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;
 
+/**
+ * Register a new user
+ *
+ * POST /register
+ */
 export const register = async (req: Request, res: Response) => {
 	const validatedData: RegisterUser = matchedData(req);
 
@@ -23,7 +30,10 @@ export const register = async (req: Request, res: Response) => {
 			password: hashed_password,
 		});
 
-		res.status(201).send({ status: "success", data: user });
+		res.status(201).send({
+			status: "success",
+			data: user,
+		});
 	} catch (err) {
 		debug("Error when trying to register user: %o %O", validatedData, err);
 		const { status_code, body } = handlePrismaError(err);

@@ -31,11 +31,21 @@ export const validateAccessToken = async (req: Request, res: Response, next: Nex
 		debug("JWT Verify failed: %O", err);
 
 		if (err instanceof TokenExpiredError) {
-			res.status(401).send({ status: "fail", message: "Authorization token has expired" });
+			res.status(401).send({
+				status: "fail",
+				data: {
+					message: "Authorization token has expired",
+				},
+			});
 			return;
 		}
 
-		res.status(401).send({ status: "fail", message: "Authorization denied" });
+		res.status(401).send({
+			status: "fail",
+			data: {
+				message: "Authorization denied",
+			},
+		});
 		return;
 	}
 };

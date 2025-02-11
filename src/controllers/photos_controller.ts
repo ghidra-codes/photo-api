@@ -1,6 +1,3 @@
-/**
- * Resource Controller
- */
 import Debug from "debug";
 import { Request, Response } from "express";
 import { handlePrismaError } from "../exceptions/prisma";
@@ -14,11 +11,13 @@ import { matchedData } from "express-validator";
 const debug = Debug("api-uppgift-1:photos_controller");
 
 /**
- * Get all photos
+ * Get all user photos
+ *
+ * GET /photos
  */
 export const index = async (req: Request, res: Response) => {
 	if (!req.user) {
-		throw new Error("Trying to access authenticated user but none exists. Did you remove authentication from this route? 🤬🤬🤬");
+		throw new Error("Trying to access user on request but none exists. Check verification for this route");
 	}
 
 	const userId = req.user.id;
@@ -38,17 +37,24 @@ export const index = async (req: Request, res: Response) => {
 };
 
 /**
- * Get a single photo
+ * Get a single user photo
+ *
+ * GET /photos/:photoId
  */
 export const show = async (req: Request, res: Response) => {
 	if (!req.user) {
-		throw new Error("Trying to access authenticated user but none exists. Did you remove authentication from this route? 🤬🤬🤬");
+		throw new Error("Trying to access user on request but none exists. Check verification for this route");
 	}
 
 	const photoId = Number(req.params.photoId);
 
 	if (isNaN(photoId)) {
-		res.status(400).send({ status: "fail", message: "That is not a valid photo ID" });
+		res.status(400).send({
+			status: "fail",
+			data: {
+				message: "That is not a valid photo ID",
+			},
+		});
 		return;
 	}
 
@@ -67,18 +73,23 @@ export const show = async (req: Request, res: Response) => {
 };
 
 /**
- * Create a resource
+ * Create a user photo
+ *
+ * POST /photos
  */
 export const store = async (req: Request, res: Response) => {
 	if (!req.user) {
-		throw new Error("Trying to access authenticated user but none exists. Did you remove authentication from this route? 🤬🤬🤬");
+		throw new Error("Trying to access user on request but none exists. Check verification for this route");
 	}
 
 	const validatedData: CreatePhoto = matchedData(req);
 
 	try {
 		const photo = await createPhoto(validatedData, req.user.id);
-		res.status(201).send({ status: "success", data: photo });
+		res.status(201).send({
+			status: "success",
+			data: photo,
+		});
 	} catch (err) {
 		debug("Error when trying to create photo: %O", err);
 		const { status_code, body } = handlePrismaError(err);
@@ -87,17 +98,24 @@ export const store = async (req: Request, res: Response) => {
 };
 
 /**
- * Update a resource
+ * Update a user photo
+ *
+ * PATCH /photos/:photoId
  */
 export const update = async (req: Request, res: Response) => {
 	if (!req.user) {
-		throw new Error("Trying to access authenticated user but none exists. Did you remove authentication from this route? 🤬🤬🤬");
+		throw new Error("Trying to access user on request but none exists. Check verification for this route");
 	}
 
 	const photoId = Number(req.params.photoId);
 
 	if (isNaN(photoId)) {
-		res.status(400).send({ status: "fail", message: "That is not a valid photo ID" });
+		res.status(400).send({
+			status: "fail",
+			data: {
+				message: "That is not a valid photo ID",
+			},
+		});
 		return;
 	}
 
@@ -114,6 +132,8 @@ export const update = async (req: Request, res: Response) => {
 };
 
 /**
- * Delete a resource
+ * Delete a user photo
+ *
+ * DELETE /photos/photoId
  */
 export const destroy = async (req: Request, res: Response) => {};

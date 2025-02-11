@@ -8,17 +8,28 @@ import { getValidEnvVariable } from "../helpers/validate_env";
 import { JwtAccessTokenPayload, JwtRefreshTokenPayload } from "../types/jwt.types";
 import { isPasswordCorrect } from "../helpers/auth_utils";
 
+// New debug instance
 const debug = Debug("api-uppgift-1:auth_controller");
 
-const ACCESS_TOKEN_LIFETIME = (process.env.ACCESS_TOKEN_LIFETIME as StringValue) || "5m";
+// Get environment variables
 const ACCESS_TOKEN_SECRET = getValidEnvVariable("ACCESS_TOKEN_SECRET");
-const REFRESH_TOKEN_LIFETIME = (process.env.REFRESH_TOKEN_LIFETIME as StringValue) || "1h";
+const ACCESS_TOKEN_LIFETIME = (process.env.ACCESS_TOKEN_LIFETIME as StringValue) || "5m";
 const REFRESH_TOKEN_SECRET = getValidEnvVariable("REFRESH_TOKEN_SECRET");
+const REFRESH_TOKEN_LIFETIME = (process.env.REFRESH_TOKEN_LIFETIME as StringValue) || "1h";
+
+/**
+ * Minimal interface for required data from request
+ */
 interface LoginRequestBody {
 	email: string;
 	password: string;
 }
 
+/**
+ * Log in a user
+ *
+ * POST /login
+ */
 export const login = async (req: Request, res: Response) => {
 	const { email, password }: LoginRequestBody = matchedData(req);
 
@@ -26,7 +37,10 @@ export const login = async (req: Request, res: Response) => {
 
 	if (!user || !(await isPasswordCorrect(password, user.password))) {
 		debug("Authorization failed for user %s", email);
-		res.status(401).send({ status: "fail", data: { message: "Authorization required" } });
+		res.status(401).send({
+			status: "fail",
+			data: { message: "Authorization required" },
+		});
 		return;
 	}
 
@@ -63,11 +77,19 @@ export const login = async (req: Request, res: Response) => {
 	});
 };
 
+/**
+ * Creates a new access_token via refresh_token cookie
+ *
+ * POST /refresh
+ */
 export const refresh = async (req: Request, res: Response) => {
 	const refresh_token: string | undefined = req.cookies.refresh_token;
 	if (!refresh_token) {
 		debug("No refresh token found in cookies 😢");
-		res.status(401).send({ status: "fail", data: { message: "Authorization required" } });
+		res.status(401).send({
+			status: "fail",
+			data: { message: "Authorization required" },
+		});
 		return;
 	}
 	let refresh_payload: JwtRefreshTokenPayload;
@@ -78,18 +100,27 @@ export const refresh = async (req: Request, res: Response) => {
 		debug("JWT Refresh Verify failed: %O", err);
 
 		if (err instanceof TokenExpiredError) {
-			res.status(401).send({ status: "fail", message: "Refresh token has expired" });
+			res.status(401).send({
+				status: "fail",
+				data: { message: "Refresh token has expired" },
+			});
 			return;
 		}
 
-		res.status(401).send({ status: "fail", message: "Authorization denied" });
+		res.status(401).send({
+			status: "fail",
+			data: { message: "Authorization denied" },
+		});
 		return;
 	}
 
 	const user = await getUserById(refresh_payload.id);
 	if (!user) {
 		debug("User with id %d does not exist", refresh_payload.id);
-		res.status(401).send({ status: "fail", data: { message: "Authorization required" } });
+		res.status(401).send({
+			status: "fail",
+			data: { message: "Authorization required" },
+		});
 		return;
 	}
 

@@ -1,8 +1,15 @@
 import Debug from "debug";
-import { StringValue } from "ms";
 
+// Create a new debug instance
 const debug = Debug("api-uppgift-1:validate_env");
 
+/**
+ * Retrives the value of required environment variable.
+ *
+ * Terminates application if variable is missing from dotenv file.
+ *
+ * @param key
+ */
 export const getValidEnvVariable = (key: string): string => {
 	const value = process.env[key];
 
@@ -11,6 +18,7 @@ export const getValidEnvVariable = (key: string): string => {
 		debug("🪹 Missing variable: " + key);
 		console.error("❌ Missing required environment variable(s)");
 		console.error("Exiting application...");
+		// Fail gracefully
 		process.exit(1);
 	}
 
