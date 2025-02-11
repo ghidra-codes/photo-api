@@ -3,7 +3,7 @@ import Debug from "debug";
 import { Request, Response } from "express";
 import { matchedData } from "express-validator";
 import { RegisterUser } from "../types/user.types";
-import { registerUser } from "../services/user_services";
+import { registerUser } from "../services/user.services";
 import { handlePrismaError } from "../exceptions/prisma";
 
 // Create a new debug instance

@@ -3,17 +3,17 @@ import { Request, Response } from "express";
 import jwt, { TokenExpiredError } from "jsonwebtoken";
 import { StringValue } from "ms";
 import { matchedData } from "express-validator";
-import { getUserByEmail, getUserById } from "../services/user_services";
-import { getValidEnvVariable } from "../helpers/validate_env";
+import { getUserByEmail, getUserById } from "../services/user.services";
+import { getValidEnvVariable } from "../helpers/validate.env";
 import { JwtAccessTokenPayload, JwtRefreshTokenPayload } from "../types/jwt.types";
-import { isPasswordCorrect } from "../helpers/auth_utils";
+import { isPasswordCorrect } from "../helpers/auth.utils";
 
 // New debug instance
 const debug = Debug("api-uppgift-1:auth_controller");
 
 // Get environment variables
 const ACCESS_TOKEN_SECRET = getValidEnvVariable("ACCESS_TOKEN_SECRET");
-const ACCESS_TOKEN_LIFETIME = (process.env.ACCESS_TOKEN_LIFETIME as StringValue) || "5m";
+const ACCESS_TOKEN_LIFETIME = (process.env.ACCESS_TOKEN_LIFETIME as StringValue) || "15m";
 const REFRESH_TOKEN_SECRET = getValidEnvVariable("REFRESH_TOKEN_SECRET");
 const REFRESH_TOKEN_LIFETIME = (process.env.REFRESH_TOKEN_LIFETIME as StringValue) || "1h";
 
@@ -84,14 +84,16 @@ export const login = async (req: Request, res: Response) => {
  */
 export const refresh = async (req: Request, res: Response) => {
 	const refresh_token: string | undefined = req.cookies.refresh_token;
+
 	if (!refresh_token) {
-		debug("No refresh token found in cookies 😢");
+		debug("No refresh token found in cookies");
 		res.status(401).send({
 			status: "fail",
 			data: { message: "Authorization required" },
 		});
 		return;
 	}
+
 	let refresh_payload: JwtRefreshTokenPayload;
 
 	try {
@@ -115,6 +117,7 @@ export const refresh = async (req: Request, res: Response) => {
 	}
 
 	const user = await getUserById(refresh_payload.id);
+
 	if (!user) {
 		debug("User with id %d does not exist", refresh_payload.id);
 		res.status(401).send({

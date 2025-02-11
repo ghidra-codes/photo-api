@@ -2,11 +2,11 @@
  * Main application routes
  */
 import express from "express";
-import { register } from "../controllers/registration_controller";
-import { registerUserRules } from "../validations/user_validations";
-import { validateRequest } from "../middlewares/validate_request";
-import { loginRules } from "../validations/auth_validations";
-import { login, refresh } from "../controllers/auth_controller";
+import { register } from "../controllers/registration.controller";
+import { registerUserRules } from "../validations/user.validations";
+import { validateRequest } from "../middlewares/validate.request";
+import { loginRules } from "../validations/auth.validations";
+import { login, refresh } from "../controllers/auth.controller";
 import { validateAccessToken } from "../middlewares/auth/jwt";
 import profileRouter from "./profile";
 import photosRouter from "./photos";

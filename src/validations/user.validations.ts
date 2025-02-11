@@ -1,5 +1,5 @@
 import { body } from "express-validator";
-import { getUserByEmail } from "../services/user_services";
+import { getUserByEmail } from "../services/user.services";
 
 const validateEmailDoesNotExist = async (value: string) => {
 	// get user by email

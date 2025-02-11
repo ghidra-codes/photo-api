@@ -2,9 +2,9 @@
  * Router Template
  */
 import express from "express";
-import { index, show, store, update, destroy } from "../controllers/photos_controller";
-import { createPhotoRules, updatePhotoRules } from "../validations/photo_validations";
-import { validateRequest } from "../middlewares/validate_request";
+import { index, show, store, update, destroy } from "../controllers/photos.controller";
+import { createPhotoRules, updatePhotoRules } from "../validations/photo.validations";
+import { validateRequest } from "../middlewares/validate.request";
 const router = express.Router();
 
 /**
@@ -29,17 +29,17 @@ router.get("/:photoId", show);
 router.post("/", createPhotoRules, validateRequest, store);
 
 /**
- * PATCH /resources/:photoId
+ * PATCH /photos/:photoId
  *
  * Update a photo
  */
 router.patch("/:photoId", updatePhotoRules, validateRequest, update);
 
 /**
- * DELETE /resources/:resourceId
+ * DELETE /photos/:photoId
  *
- * Delete a resource
+ * Delete a photo
  */
-router.delete("/:resourceId", destroy);
+router.delete("/:photoId", destroy);
 
 export default router;

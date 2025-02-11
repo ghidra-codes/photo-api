@@ -9,7 +9,7 @@ export const getPhotos = (userId: number) => {
 	});
 };
 
-export const getPhoto = (photoId: number, userId: number) => {
+export const getPhoto = (userId: number, photoId: number) => {
 	return prisma.photo.findUniqueOrThrow({
 		where: {
 			id: photoId,
@@ -18,7 +18,7 @@ export const getPhoto = (photoId: number, userId: number) => {
 	});
 };
 
-export const createPhoto = (data: CreatePhoto, userId: number) => {
+export const createPhoto = (userId: number, data: CreatePhoto) => {
 	return prisma.photo.create({
 		data: {
 			...data,
@@ -34,5 +34,14 @@ export const updatePhoto = (data: UpdatePhoto, userId: number, photoId: number) 
 			userId: userId,
 		},
 		data,
+	});
+};
+
+export const deletePhoto = (userId: number, photoId: number) => {
+	return prisma.photo.delete({
+		where: {
+			id: photoId,
+			userId: userId,
+		},
 	});
 };

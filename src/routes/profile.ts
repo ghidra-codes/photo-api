@@ -1,7 +1,7 @@
 import express from "express";
-import { updateUserRules } from "../validations/user_validations";
-import { validateRequest } from "../middlewares/validate_request";
-import { getProfile, updateProfile } from "../controllers/profile_controller";
+import { updateUserRules } from "../validations/user.validations";
+import { validateRequest } from "../middlewares/validate.request";
+import { getProfile, updateProfile } from "../controllers/profile.controller";
 
 const router = express.Router();
 
