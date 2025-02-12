@@ -23,7 +23,7 @@ model Album {
   userId     Int      @db.UnsignedInt
   title      String
 
-  photos     PhotoToAlbum[]
+  photos     Photo[]  @relation("AlbumPhotos")
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
@@ -34,16 +34,6 @@ model Photo {
   url        String
   comment    String?
 
-  albums     PhotoToAlbum[]
+  albums     Album[]  @relation("AlbumPhotos")
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-}
-
-model PhotoToAlbum {
-  albumId    Int     @db.UnsignedInt
-  photoId    Int     @db.UnsignedInt
-
-  photo      Photo   @relation(fields: [photoId], references: [id])
-  album      Album   @relation(fields: [albumId], references: [id], onDelete: Cascade)
-
-  @@id([photoId, albumId])
 }
