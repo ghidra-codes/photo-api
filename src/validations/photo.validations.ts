@@ -19,8 +19,6 @@ export const createPhotoRules = [
 		.trim()
 		.isLength({ min: 3, max: 191 })
 		.withMessage("comment must be between 1 and 191 characters"),
-
-	body("albumId").optional().isInt({ min: 1 }).withMessage("has to be a positive integer"),
 ];
 
 export const updatePhotoRules = [
@@ -43,6 +41,4 @@ export const updatePhotoRules = [
 		.trim()
 		.isLength({ min: 3, max: 191 })
 		.withMessage("comment must be between 1 and 191 characters"),
-
-	body("albumId").optional().isInt({ min: 1 }).withMessage("has to be a positive integer"),
 ];

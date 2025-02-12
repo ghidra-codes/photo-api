@@ -173,20 +173,8 @@ export const link = async (req: Request, res: Response) => {
 		return;
 	}
 
-	const { photoId } = req.body;
-
-	if (!photoId || isNaN(photoId)) {
-		res.status(400).send({
-			status: "fail",
-			data: {
-				message: "Photo ID is required and must be a valid number",
-			},
-		});
-		return;
-	}
-
 	try {
-		const album = await addPhotoToAlbum(req.user.id, albumId, photoId);
+		const album = await addPhotoToAlbum(req.user.id, albumId, req.body);
 		res.status(201).send({ status: "success", data: album });
 	} catch (err) {
 		debug("Error when trying to link photo to album: %O", err);
