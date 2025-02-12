@@ -24,7 +24,7 @@ model Album {
   title      String
 
   photos     PhotoToAlbum[]
-  user       User     @relation(fields: [userId], references: [id])
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Photo {
@@ -35,7 +35,7 @@ model Photo {
   comment    String?
 
   albums     PhotoToAlbum[]
-  user       User     @relation(fields: [userId], references: [id])
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model PhotoToAlbum {
