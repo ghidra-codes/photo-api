@@ -7,7 +7,7 @@ import { getUserById, updateUser } from "../services/user.services";
 import { handlePrismaError } from "../exceptions/prisma";
 
 // Create a new debug instance
-const debug = Debug("prisma-books:profile_controller");
+const debug = Debug("prisma-books:profile.controller");
 
 // Get environment variable
 const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;

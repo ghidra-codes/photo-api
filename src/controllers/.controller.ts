@@ -7,7 +7,7 @@ import { handlePrismaError } from "../exceptions/prisma";
 import prisma from "../prisma";
 
 // Create a new debug instance
-const debug = Debug("api-uppgift-1-ghidra-codes:current_file_name_here");
+const debug = Debug("api-uppgift-1:current_file_name_here");
 
 /**
  * Get all resources

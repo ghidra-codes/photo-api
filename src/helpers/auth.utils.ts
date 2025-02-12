@@ -1,7 +1,7 @@
 import Debug from "debug";
 import bcrypt from "bcrypt";
 
-const debug = Debug("api-uppgift-1:auth_utils");
+const debug = Debug("api-uppgift-1:auth.utils");
 
 export const isPasswordCorrect = async (password: string, hashedPassword: string) => {
 	try {

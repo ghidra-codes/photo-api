@@ -7,7 +7,7 @@ import { registerUser } from "../services/user.services";
 import { handlePrismaError } from "../exceptions/prisma";
 
 // Create a new debug instance
-const debug = Debug("api-uppgift-1:registration_controller");
+const debug = Debug("api-uppgift-1:registration.controller");
 
 // Get environment variable
 const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;

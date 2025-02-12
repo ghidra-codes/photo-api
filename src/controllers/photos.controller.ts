@@ -1,14 +1,12 @@
 import Debug from "debug";
 import { Request, Response } from "express";
 import { handlePrismaError } from "../exceptions/prisma";
-import prisma from "../prisma";
-import { getUserById } from "../services/user.services";
 import { createPhoto, deletePhoto, getPhoto, getPhotos, updatePhoto } from "../services/photo.services";
 import { CreatePhoto, UpdatePhoto } from "../types/photo.types";
 import { matchedData } from "express-validator";
 
 // Create a new debug instance
-const debug = Debug("api-uppgift-1:photos_controller");
+const debug = Debug("api-uppgift-1:photos.controller");
 
 /**
  * Get all user photos

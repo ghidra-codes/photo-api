@@ -10,6 +10,8 @@ import { login, refresh } from "../controllers/auth.controller";
 import { validateAccessToken } from "../middlewares/auth/jwt";
 import profileRouter from "./profile";
 import photosRouter from "./photos";
+import albumsRouter from "./albums";
+
 const router = express.Router();
 
 /**
@@ -26,6 +28,7 @@ router.get("/", (_req, res) => {
  */
 router.use("/profile", validateAccessToken, profileRouter);
 router.use("/photos", validateAccessToken, validateRequest, photosRouter);
+router.use("/albums", validateAccessToken, validateRequest, albumsRouter);
 
 /**
  * Register a user

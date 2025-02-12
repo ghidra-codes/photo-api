@@ -9,11 +9,12 @@ import { JwtAccessTokenPayload, JwtRefreshTokenPayload } from "../types/jwt.type
 import { isPasswordCorrect } from "../helpers/auth.utils";
 
 // New debug instance
-const debug = Debug("api-uppgift-1:auth_controller");
+const debug = Debug("api-uppgift-1:auth.controller");
 
 // Get environment variables
 const ACCESS_TOKEN_SECRET = getValidEnvVariable("ACCESS_TOKEN_SECRET");
-const ACCESS_TOKEN_LIFETIME = (process.env.ACCESS_TOKEN_LIFETIME as StringValue) || "15m";
+// Remember to change "45min" back before deploying
+const ACCESS_TOKEN_LIFETIME = (process.env.ACCESS_TOKEN_LIFETIME as StringValue) || "45min";
 const REFRESH_TOKEN_SECRET = getValidEnvVariable("REFRESH_TOKEN_SECRET");
 const REFRESH_TOKEN_LIFETIME = (process.env.REFRESH_TOKEN_LIFETIME as StringValue) || "1h";
 

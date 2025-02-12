@@ -2,7 +2,7 @@ import Debug from "debug";
 import { Request, Response } from "express";
 
 // Create a new debug instance
-const debug = Debug("api-uppgift-1:auth_helper");
+const debug = Debug("api-uppgift-1:auth.helper");
 
 /**
  * Validates that the request authorization is of the expected type.

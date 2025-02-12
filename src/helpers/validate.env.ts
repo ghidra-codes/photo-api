@@ -1,7 +1,7 @@
 import Debug from "debug";
 
 // Create a new debug instance
-const debug = Debug("api-uppgift-1:validate_env");
+const debug = Debug("api-uppgift-1:validate.env");
 
 /**
  * Retrives the value of required environment variable.
