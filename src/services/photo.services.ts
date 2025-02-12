@@ -38,10 +38,6 @@ export const updatePhoto = (data: UpdatePhoto, userId: number, photoId: number) 
 };
 
 export const deletePhoto = async (userId: number, photoId: number) => {
-	await prisma.photoToAlbum.deleteMany({
-		where: { photoId },
-	});
-
 	return prisma.photo.delete({
 		where: {
 			id: photoId,

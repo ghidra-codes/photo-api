@@ -40,10 +40,6 @@ export const updateAlbum = (data: UpdateAlbum, userId: number, albumId: number) 
 };
 
 export const deleteAlbum = async (userId: number, albumId: number) => {
-	await prisma.photoToAlbum.deleteMany({
-		where: { albumId },
-	});
-
 	return prisma.album.delete({
 		where: {
 			id: albumId,
@@ -60,25 +56,11 @@ export const addPhotoToAlbum = async (userId: number, albumId: number, photoId: 
 		},
 		data: {
 			photos: {
-				connectOrCreate: {
-					where: {
-						photoId_albumId: {
-							photoId: photoId,
-							albumId: albumId,
-						},
-					},
-					create: {
-						photoId: photoId,
-					},
-				},
+				connect: { id: photoId },
 			},
 		},
 		include: {
-			photos: {
-				select: {
-					photo: true,
-				},
-			},
+			photos: true,
 		},
 	});
 };
