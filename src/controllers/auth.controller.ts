@@ -4,18 +4,16 @@ import jwt, { TokenExpiredError } from "jsonwebtoken";
 import { StringValue } from "ms";
 import { matchedData } from "express-validator";
 import { getUserByEmail, getUserById } from "../services/user.services";
-import { getValidEnvVariable } from "../helpers/validate.env";
 import { JwtAccessTokenPayload, JwtRefreshTokenPayload } from "../types/jwt.types";
 import { isPasswordCorrect } from "../helpers/auth.utils";
+import { ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET } from "../config";
 
 // New debug instance
 const debug = Debug("api-uppgift-1:auth.controller");
 
 // Get environment variables
-const ACCESS_TOKEN_SECRET = getValidEnvVariable("ACCESS_TOKEN_SECRET");
 // Remember to change "45min" back before deploying
 const ACCESS_TOKEN_LIFETIME = (process.env.ACCESS_TOKEN_LIFETIME as StringValue) || "45min";
-const REFRESH_TOKEN_SECRET = getValidEnvVariable("REFRESH_TOKEN_SECRET");
 const REFRESH_TOKEN_LIFETIME = (process.env.REFRESH_TOKEN_LIFETIME as StringValue) || "1h";
 
 /**

@@ -3,15 +3,12 @@ import { Request, Response, NextFunction } from "express";
 import jwt, { TokenExpiredError } from "jsonwebtoken";
 import { JwtAccessTokenPayload } from "../../types/jwt.types";
 import { extractAndValidateAuthHeader } from "../../helpers/auth.helper";
-import { getValidEnvVariable } from "../../helpers/validate.env";
+import { ACCESS_TOKEN_SECRET } from "../../config";
 
 const debug = Debug("prisma-books:jwt");
 
-const ACCESS_TOKEN_SECRET = getValidEnvVariable("ACCESS_TOKEN_SECRET");
-
 export const validateAccessToken = async (req: Request, res: Response, next: NextFunction) => {
 	const token = extractAndValidateAuthHeader(req, res, "Bearer");
-
 	if (!token) return;
 
 	try {

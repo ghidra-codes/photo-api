@@ -4,23 +4,26 @@ import Debug from "debug";
 const debug = Debug("api-uppgift-1:validate.env");
 
 /**
- * Retrives the value of required environment variable.
+ * Validates required environment variables.
  *
- * Terminates application if variable is missing from dotenv file.
+ * Terminates application if variable(s) is missing from dotenv file.
  *
  * @param key
  */
-export const getValidEnvVariable = (key: string): string => {
-	const value = process.env[key];
+export const ValidateEnvVariables = (...keys: string[]): void => {
+	const missingVariables: string[] = [];
 
-	if (!value) {
-		debug("🛑 ACCESS_TOKEN_SECRET and REFRESH_TOKEN_SECRET variables are requisites for application to run");
-		debug("🪹 Missing variable: " + key);
-		console.error("❌ Missing required environment variable(s)");
+	keys.forEach((key) => {
+		const value = process.env[key];
+
+		if (!value) missingVariables.push(key);
+	});
+
+	if (missingVariables.length > 0) {
+		debug("🛑 Missing required environment variables:", missingVariables.join(", "));
+		debug("❌ Check dotenv file for required variables before restarting server");
 		console.error("Exiting application...");
 		// Fail gracefully
 		process.exit(1);
 	}
-
-	return value;
 };
