@@ -1,4 +1,3 @@
-import { connect } from "http2";
 import prisma from "../prisma";
 import { CreateAlbum, UpdateAlbum } from "../types/album.types";
 import { PhotoId } from "../types/photo.types";
@@ -8,6 +7,9 @@ export const getAlbums = (userId: number) => {
 		where: {
 			userId: userId,
 		},
+		include: {
+			photos: true,
+		},
 	});
 };
 
@@ -16,6 +18,9 @@ export const getAlbum = (userId: number, albumId: number) => {
 		where: {
 			id: albumId,
 			userId: userId,
+		},
+		include: {
+			photos: true,
 		},
 	});
 };
@@ -57,6 +62,23 @@ export const addPhotoToAlbum = async (userId: number, albumId: number, photoIdor
 		data: {
 			photos: {
 				connect: photoIdorIds,
+			},
+		},
+		include: {
+			photos: true,
+		},
+	});
+};
+
+export const deletePhotoFromAlbum = async (userId: number, albumId: number, photoId: number) => {
+	return prisma.album.update({
+		where: {
+			id: albumId,
+			userId: userId,
+		},
+		data: {
+			photos: {
+				disconnect: { id: photoId },
 			},
 		},
 		include: {

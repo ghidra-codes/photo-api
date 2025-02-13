@@ -1,5 +1,5 @@
 import express from "express";
-import { index, show, store, update, link, destroy } from "../controllers/albums.controller";
+import { index, show, store, update, link, unlink, destroy } from "../controllers/albums.controller";
 import { validateRequest } from "../middlewares/validate.request";
 import { createAlbumRules, updateAlbumRules } from "../validations/album.validations";
 const router = express.Router();
@@ -33,17 +33,24 @@ router.post("/", createAlbumRules, validateRequest, store);
 router.patch("/:albumId", updateAlbumRules, validateRequest, update);
 
 /**
- * PATCH /albums/:albumId/photos
- *
- * Link photo to album
- */
-router.patch("/:albumId/photos", link);
-
-/**
  * DELETE /albums/:albumId
  *
  * Delete a album
  */
 router.delete("/:albumId", destroy);
+
+/**
+ * POST /albums/:albumId/photos
+ *
+ * Add a photo to a album
+ */
+router.post("/:albumId/photos", link);
+
+/**
+ * DELETE /albums/:albumId/photos/:photoId
+ *
+ * Delete a photo from a album
+ */
+router.delete("/:albumId/photos/:photoId", unlink);
 
 export default router;

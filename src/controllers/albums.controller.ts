@@ -1,7 +1,7 @@
 import Debug from "debug";
 import { Request, Response } from "express";
 import { handlePrismaError } from "../exceptions/prisma";
-import { addPhotoToAlbum, createAlbum, deleteAlbum, getAlbum, getAlbums, updateAlbum } from "../services/album.services";
+import { addPhotoToAlbum, createAlbum, deleteAlbum, deletePhotoFromAlbum, getAlbum, getAlbums, updateAlbum } from "../services/album.services";
 import { matchedData } from "express-validator";
 import { CreateAlbum, UpdateAlbum } from "../types/album.types";
 
@@ -176,6 +176,34 @@ export const link = async (req: Request, res: Response) => {
 	try {
 		const album = await addPhotoToAlbum(req.user.id, albumId, req.body);
 		res.status(201).send({ status: "success", data: album });
+	} catch (err) {
+		debug("Error when trying to link photo to album: %O", err);
+		const { status_code, body } = handlePrismaError(err);
+		res.status(status_code).send(body);
+	}
+};
+
+export const unlink = async (req: Request, res: Response) => {
+	if (!req.user) {
+		throw new Error("Trying to access user on request but none exists. Check verification for this route");
+	}
+
+	const albumId = Number(req.params.albumId);
+	const photoId = Number(req.params.photoId);
+
+	if (isNaN(albumId) || isNaN(photoId)) {
+		res.status(400).send({
+			status: "fail",
+			data: {
+				message: "That is not a valid album ID",
+			},
+		});
+		return;
+	}
+
+	try {
+		const album = await deletePhotoFromAlbum(req.user.id, albumId, photoId);
+		res.status(204).send({ status: "success", data: album });
 	} catch (err) {
 		debug("Error when trying to link photo to album: %O", err);
 		const { status_code, body } = handlePrismaError(err);
