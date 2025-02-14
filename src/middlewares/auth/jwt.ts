@@ -5,16 +5,25 @@ import { JwtAccessTokenPayload } from "../../types/jwt.types";
 import { extractAndValidateAuthHeader } from "../../helpers/auth.helper";
 import { ACCESS_TOKEN_SECRET } from "../../config";
 
-const debug = Debug("prisma-books:jwt");
+const debug = Debug("api-uppgift-1:jwt");
 
 export const validateAccessToken = async (req: Request, res: Response, next: NextFunction) => {
-	const token = extractAndValidateAuthHeader(req, res, "Bearer");
-	if (!token) return;
+	let token: string | undefined;
+
+	try {
+		token = extractAndValidateAuthHeader(req, res, "Bearer");
+	} catch (err) {
+		debug("Authentication token is missing or invalid.", err);
+		res.status(401).send({
+			status: "fail",
+			data: { message: "Missing or invalid authentication token" },
+		});
+
+		return;
+	}
 
 	try {
 		const payload = jwt.verify(token, ACCESS_TOKEN_SECRET) as JwtAccessTokenPayload;
-
-		debug("Payload: %O", payload);
 
 		req.user = {
 			id: payload.id,

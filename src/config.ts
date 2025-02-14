@@ -1,8 +1,13 @@
+// Import the function that validates required environment variables.
 import { ValidateEnvVariables } from "./helpers/validate.env";
 
-// Ensure required env variables exist
-ValidateEnvVariables("ACCESS_TOKEN_SECRET", "REFRESH_TOKEN_SECRET", "DATABASE_URL");
-
-// Export validated environment secrets
-export const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET as string;
-export const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET as string;
+/**
+ * Load and validate required environment variables.
+ *
+ * This ensures that critical environment variables exist before the application runs.
+ */
+export const { ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET, DATABASE_URL } = ValidateEnvVariables(
+	"ACCESS_TOKEN_SECRET",
+	"REFRESH_TOKEN_SECRET",
+	"DATABASE_URL"
+);

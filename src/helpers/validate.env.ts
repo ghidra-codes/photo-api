@@ -4,19 +4,25 @@ import Debug from "debug";
 const debug = Debug("api-uppgift-1:validate.env");
 
 /**
- * Validates required environment variables.
+ * Validates required environment variables and returns an object containing their values.
  *
- * Terminates application if variable(s) is missing from dotenv file.
+ * Terminates the application if any required variable is missing from the environment.
  *
- * @param key
+ * @param keys - A list of environment variable names to validate.
+ * @returns An object with environment variable names as keys and their values.
  */
-export const ValidateEnvVariables = (...keys: string[]): void => {
+export const ValidateEnvVariables = (...keys: string[]) => {
 	const missingVariables: string[] = [];
+	const validatedVariables: Record<string, string> = {};
 
 	keys.forEach((key) => {
 		const value = process.env[key];
 
-		if (!value) missingVariables.push(key);
+		if (!value) {
+			missingVariables.push(key);
+		} else {
+			validatedVariables[key] = value;
+		}
 	});
 
 	if (missingVariables.length > 0) {
@@ -26,4 +32,6 @@ export const ValidateEnvVariables = (...keys: string[]): void => {
 		// Fail gracefully
 		process.exit(1);
 	}
+
+	return validatedVariables;
 };

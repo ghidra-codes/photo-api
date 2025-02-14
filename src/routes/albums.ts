@@ -2,7 +2,6 @@ import express from "express";
 import { index, show, store, update, link, unlink, destroy } from "../controllers/albums.controller";
 import { validateRequest } from "../middlewares/validate.request";
 import { createAlbumRules, updateAlbumRules } from "../validations/album.validations";
-// import { validatePhotoIdOrIds } from "../middlewares/validate.photo.exists";
 const router = express.Router();
 
 /**

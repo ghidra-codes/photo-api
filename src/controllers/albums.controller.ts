@@ -1,7 +1,15 @@
 import Debug from "debug";
 import { Request, Response } from "express";
 import { handlePrismaError } from "../exceptions/prisma";
-import { addPhotoToAlbum, createAlbum, deleteAlbum, deletePhotoFromAlbum, getAlbum, getAlbums, updateAlbum } from "../services/album.services";
+import {
+	addPhotoToAlbum,
+	createAlbum,
+	deleteAlbum,
+	deletePhotoFromAlbum,
+	getAlbum,
+	getAlbums,
+	updateAlbum,
+} from "../services/album.services";
 import { matchedData } from "express-validator";
 import { CreateAlbum, UpdateAlbum } from "../types/album.types";
 import { PhotoId } from "../types/photo.types";
