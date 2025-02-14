@@ -18,7 +18,7 @@ export const createPhotoRules = [
 		.bail()
 		.trim()
 		.isLength({ min: 3, max: 191 })
-		.withMessage("comment must be between 1 and 191 characters"),
+		.withMessage("comment must be between 3 and 191 characters"),
 ];
 
 export const updatePhotoRules = [
@@ -40,5 +40,5 @@ export const updatePhotoRules = [
 		.bail()
 		.trim()
 		.isLength({ min: 3, max: 191 })
-		.withMessage("comment must be between 1 and 191 characters"),
+		.withMessage("comment must be between 3 and 191 characters"),
 ];

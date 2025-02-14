@@ -4,6 +4,7 @@ import { handlePrismaError } from "../exceptions/prisma";
 import { addPhotoToAlbum, createAlbum, deleteAlbum, deletePhotoFromAlbum, getAlbum, getAlbums, updateAlbum } from "../services/album.services";
 import { matchedData } from "express-validator";
 import { CreateAlbum, UpdateAlbum } from "../types/album.types";
+import { PhotoId } from "../types/photo.types";
 
 // Create a new debug instance
 const debug = Debug("api-uppgift-1:albums.controller");
@@ -156,7 +157,7 @@ export const destroy = async (req: Request, res: Response) => {
 /**
  * Add photo(s) to a album
  */
-export const link = async (req: Request, res: Response) => {
+export const link = async (req: Request<{ albumId: number }, void, PhotoId | PhotoId[]>, res: Response) => {
 	if (!req.user) {
 		throw new Error("Trying to access user on request but none exists. Check verification for this route");
 	}
@@ -183,6 +184,9 @@ export const link = async (req: Request, res: Response) => {
 	}
 };
 
+/**
+ * Remove photo(s) from album
+ */
 export const unlink = async (req: Request, res: Response) => {
 	if (!req.user) {
 		throw new Error("Trying to access user on request but none exists. Check verification for this route");

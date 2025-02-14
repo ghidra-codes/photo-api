@@ -53,7 +53,7 @@ export const deleteAlbum = async (userId: number, albumId: number) => {
 	});
 };
 
-export const addPhotoToAlbum = async (userId: number, albumId: number, photoIdorIds: PhotoId | PhotoId[]) => {
+export const addPhotoToAlbum = async (userId: number, albumId: number, photoIdOrIds: PhotoId | PhotoId[]) => {
 	return prisma.album.update({
 		where: {
 			id: albumId,
@@ -61,7 +61,7 @@ export const addPhotoToAlbum = async (userId: number, albumId: number, photoIdor
 		},
 		data: {
 			photos: {
-				connect: photoIdorIds,
+				connect: photoIdOrIds,
 			},
 		},
 		include: {

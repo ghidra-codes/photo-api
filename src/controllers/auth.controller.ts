@@ -82,7 +82,7 @@ export const login = async (req: Request, res: Response) => {
  * POST /refresh
  */
 export const refresh = async (req: Request, res: Response) => {
-	const refresh_token: string | undefined = req.cookies.refresh_token;
+	const refresh_token = (req.cookies as { refresh_token?: string }).refresh_token;
 
 	if (!refresh_token) {
 		debug("No refresh token found in cookies");
