@@ -11,7 +11,7 @@ interface PrismaErrorResponse {
 	};
 }
 
-export const handlePrismaError = (err: unknown): PrismaErrorResponse => {
+export const handlePrismaError = (err: unknown, recordName?: string): PrismaErrorResponse => {
 	if (err instanceof PrismaClientInitializationError) {
 		return {
 			status_code: 500,
@@ -26,7 +26,7 @@ export const handlePrismaError = (err: unknown): PrismaErrorResponse => {
 		} else if (err.code === "P2025") {
 			return {
 				status_code: 404,
-				body: { status: "fail", data: { message: "Not Found" } },
+				body: { status: "fail", data: { message: recordName ? `${recordName} not Found` : "Not found" } },
 			};
 		}
 	} else if (err instanceof PrismaClientValidationError) {

@@ -26,7 +26,7 @@ export const ValidateEnvVariables = (...keys: string[]) => {
 	});
 
 	if (missingVariables.length > 0) {
-		debug("🛑 Missing required environment variables:", missingVariables.join(", "));
+		debug(`🛑 Missing required environment variables: \x1b[1;31m${missingVariables.join(", ")}\x1b[0m`);
 		debug("❌ Check dotenv file for required variables before restarting server");
 		console.error("Exiting application...");
 		// Fail gracefully
