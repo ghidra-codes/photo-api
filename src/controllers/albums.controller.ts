@@ -178,13 +178,15 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 	try {
 		await getAlbum(req.user.id, albumId);
 	} catch (err) {
-		debug("Error when trying to link photo to album: %O", err);
+		debug("Error when trying to get album: %O", err);
 		const { status_code, body } = handlePrismaError(err, "Album");
 		res.status(status_code).send(body);
+		return;
 	}
 
 	try {
 		const updatedAlbum = await addPhotoToAlbum(req.user.id, albumId, req.body);
+
 		res.status(201).send({ status: "success", data: updatedAlbum });
 	} catch (err) {
 		debug("Error when trying to link photo to album: %O", err);
@@ -208,30 +210,29 @@ export const unlink = async (req: Request, res: Response) => {
 		res.status(400).send({
 			status: "fail",
 			data: {
-				message: "That is not a valid album ID",
+				message: "Album ID or Photo ID is not valid",
 			},
 		});
 		return;
 	}
 
 	try {
-		const photo = await getPhoto(req.user.id, photoId);
-
-		console.log(photo);
-
-		if (!photo) {
-			res.status(404).send({
-				status: "fail",
-				data: { message: "Album does not exist" },
-			});
-			return;
-		}
-
-		const album = await deletePhotoFromAlbum(req.user.id, albumId, photoId);
-		res.status(204).send({ status: "success", data: album });
+		await getAlbum(req.user.id, albumId);
 	} catch (err) {
-		debug("Error when trying to link photo to album: %O", err);
-		const { status_code, body } = handlePrismaError(err);
+		debug("Error when trying to get album: %O", err);
+		const { status_code, body } = handlePrismaError(err, "Album");
+		res.status(status_code).send(body);
+		return;
+	}
+
+	try {
+		await getPhoto(req.user.id, photoId);
+		await deletePhotoFromAlbum(req.user.id, albumId, photoId);
+
+		res.status(204).send();
+	} catch (err) {
+		debug("Error when trying to delete photo from album: %O", err);
+		const { status_code, body } = handlePrismaError(err, "Photo");
 		res.status(status_code).send(body);
 	}
 };
