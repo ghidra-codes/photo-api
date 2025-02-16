@@ -1,8 +1,5 @@
-/**
- * Router Template
- */
 import express from "express";
-import { index, show, store, update, destroy } from "../controllers/photos.controller";
+import { index, show, store, update, destroy } from "../controllers/photo.controller";
 import { createPhotoRules, updatePhotoRules } from "../validations/photo.validations";
 import { validateRequest } from "../middlewares/validate.request";
 const router = express.Router();

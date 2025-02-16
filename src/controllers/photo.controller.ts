@@ -6,7 +6,7 @@ import { CreatePhoto, UpdatePhoto } from "../types/photo.types";
 import { matchedData } from "express-validator";
 
 // Create a new debug instance
-const debug = Debug("api-uppgift-1:photos.controller");
+const debug = Debug("api-uppgift-1:photo.controller");
 
 /**
  * Get all user photos
@@ -15,7 +15,7 @@ const debug = Debug("api-uppgift-1:photos.controller");
  */
 export const index = async (req: Request, res: Response) => {
 	if (!req.user) {
-		throw new Error("Trying to access user on request but none exists. Check verification for this route");
+		throw new Error("User is not authenticated, but should be for this route.");
 	}
 
 	const userId = req.user.id;
@@ -28,7 +28,7 @@ export const index = async (req: Request, res: Response) => {
 			data: photos,
 		});
 	} catch (err) {
-		debug("Error when trying to get authenticated user %d Photos: %O", userId, err);
+		debug("Error when trying to get authenticated user %d Photos: %O", req.user.email, err);
 		const { status_code, body } = handlePrismaError(err);
 		res.status(status_code).send(body);
 	}
@@ -41,7 +41,7 @@ export const index = async (req: Request, res: Response) => {
  */
 export const show = async (req: Request, res: Response) => {
 	if (!req.user) {
-		throw new Error("Trying to access user on request but none exists. Check verification for this route");
+		throw new Error("User is not authenticated, but should be for this route.");
 	}
 
 	const photoId = Number(req.params.photoId);
@@ -64,8 +64,8 @@ export const show = async (req: Request, res: Response) => {
 			data: photo,
 		});
 	} catch (err) {
-		debug("Error when trying to get authenticated user %d Photo: %O", req.user.email, err);
-		const { status_code, body } = handlePrismaError(err);
+		debug("Error when trying to get %d Photo: %O", req.user.email, err);
+		const { status_code, body } = handlePrismaError(err, "Photo");
 		res.status(status_code).send(body);
 	}
 };
@@ -77,7 +77,7 @@ export const show = async (req: Request, res: Response) => {
  */
 export const store = async (req: Request, res: Response) => {
 	if (!req.user) {
-		throw new Error("Trying to access user on request but none exists. Check verification for this route");
+		throw new Error("User is not authenticated, but should be for this route.");
 	}
 
 	const validatedData: CreatePhoto = matchedData(req);
@@ -103,7 +103,7 @@ export const store = async (req: Request, res: Response) => {
  */
 export const update = async (req: Request, res: Response) => {
 	if (!req.user) {
-		throw new Error("Trying to access user on request but none exists. Check verification for this route");
+		throw new Error("User is not authenticated, but should be for this route.");
 	}
 
 	const photoId = Number(req.params.photoId);
@@ -126,7 +126,7 @@ export const update = async (req: Request, res: Response) => {
 		res.send({ status: "success", data: updatedPhoto });
 	} catch (err) {
 		debug("Error when trying to update photo: %O", err);
-		const { status_code, body } = handlePrismaError(err);
+		const { status_code, body } = handlePrismaError(err, "Photo");
 		res.status(status_code).send(body);
 	}
 };
@@ -138,7 +138,7 @@ export const update = async (req: Request, res: Response) => {
  */
 export const destroy = async (req: Request, res: Response) => {
 	if (!req.user) {
-		throw new Error("Trying to access user on request but none exists. Check verification for this route");
+		throw new Error("User is not authenticated, but should be for this route.");
 	}
 
 	const photoId = Number(req.params.photoId);
@@ -158,7 +158,7 @@ export const destroy = async (req: Request, res: Response) => {
 		res.status(204).send();
 	} catch (err) {
 		debug("Error when trying to delete photo: %O", err);
-		const { status_code, body } = handlePrismaError(err);
+		const { status_code, body } = handlePrismaError(err, "Photo");
 		res.status(status_code).send(body);
 	}
 };

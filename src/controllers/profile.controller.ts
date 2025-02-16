@@ -19,7 +19,7 @@ const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;
  */
 export const getProfile = async (req: Request, res: Response) => {
 	if (!req.user) {
-		throw new Error("Trying to access authenticated user but none exists. Did you remove authentication from this route? 🤬🤬🤬");
+		throw new Error("User is not authenticated, but should be for this route.");
 	}
 
 	const user = await getUserById(req.user.id);
@@ -50,12 +50,21 @@ export const getProfile = async (req: Request, res: Response) => {
  */
 export const updateProfile = async (req: Request, res: Response) => {
 	if (!req.user) {
-		throw new Error("Trying to access authenticated user but none exists. Did you remove authentication from this route? 🤬🤬🤬");
+		throw new Error("User is not authenticated, but should be for this route.");
 	}
 
 	const userId = req.user.id;
 
 	const validatedData: UpdateUser = matchedData(req);
+	console.log(validatedData);
+
+	if (!Object.keys(validatedData).length) {
+		res.status(400).send({
+			status: "fail",
+			data: { message: "Required fields are missing" },
+		});
+		return;
+	}
 
 	if (validatedData.password) {
 		validatedData.password = await bcrypt.hash(validatedData.password, SALT_ROUNDS);
