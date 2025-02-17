@@ -2,6 +2,7 @@ import express from "express";
 import { index, show, store, update, destroy } from "../controllers/photo.controller";
 import { createPhotoRules, updatePhotoRules } from "../validations/photo.validations";
 import { validateRequest } from "../middlewares/validate.request";
+import { validateNonEmptyBody } from "../middlewares/validate.body";
 const router = express.Router();
 
 /**
@@ -23,14 +24,25 @@ router.get("/:photoId", show);
  *
  * Create a photo
  */
-router.post("/", createPhotoRules, validateRequest, store);
+router.post(
+	"/",
+	createPhotoRules,
+	validateRequest,
+	store
+);
 
 /**
  * PATCH /photos/:photoId
  *
  * Update a photo
  */
-router.patch("/:photoId", updatePhotoRules, validateRequest, update);
+router.patch(
+	"/:photoId",
+	validateNonEmptyBody,
+	updatePhotoRules,
+	validateRequest,
+	update
+);
 
 /**
  * DELETE /photos/:photoId

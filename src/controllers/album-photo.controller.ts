@@ -28,6 +28,16 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 		return;
 	}
 
+	if (!Object.keys(req.body).length) {
+		res.status(400).send({
+			status: "fail",
+			data: {
+				message: "Request body cannot be empty",
+			},
+		});
+		return;
+	}
+
 	try {
 		await getAlbum(req.user.id, albumId);
 	} catch (err) {

@@ -2,8 +2,8 @@ import { body } from "express-validator";
 
 export const loginRules = [
 	// email required, string, valid email, unique
-	body("email").trim().isEmail().withMessage("email has to be a valid email (duh)"),
+	body("email").trim().isEmail().withMessage("Email has to be a valid email adress"),
 
 	// password required, string, at least 6 chars
-	body("password").isString().withMessage("password has to be a string"),
+	body("password").isString().withMessage("Password has to be a string"),
 ];

@@ -3,6 +3,7 @@ import { index, show, store, update, destroy } from "../controllers/album.contro
 import { validateRequest } from "../middlewares/validate.request";
 import { createAlbumRules, updateAlbumRules } from "../validations/album.validations";
 import { link, unlink } from "../controllers/album-photo.controller";
+import { validateNonEmptyBody } from "../middlewares/validate.body";
 const router = express.Router();
 
 /**
@@ -24,14 +25,25 @@ router.get("/:albumId", show);
  *
  * Create a album
  */
-router.post("/", createAlbumRules, validateRequest, store);
+router.post(
+	"/",
+	createAlbumRules,
+	validateRequest,
+	store
+);
 
 /**
  * PATCH /albums/:albumId
  *
  * Update a album
  */
-router.patch("/:albumId", updateAlbumRules, validateRequest, update);
+router.patch(
+	"/:albumId",
+	validateNonEmptyBody,
+	updateAlbumRules,
+	validateRequest,
+	update
+);
 
 /**
  * DELETE /albums/:albumId

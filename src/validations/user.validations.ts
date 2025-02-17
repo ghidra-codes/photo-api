@@ -1,36 +1,37 @@
 import { body } from "express-validator";
-import { getUserByEmail } from "../services/user.services";
-
-const validateEmailDoesNotExist = async (value: string) => {
-	// get user by email
-	const user = await getUserByEmail(value);
-
-	if (user) {
-		// fail the validation if user already exists
-		throw new Error("Email already exists");
-	}
-};
+import { isEmailAvailable } from "./custom.validations";
 
 export const registerUserRules = [
 	body("first_name")
 		.isString()
-		.withMessage("first name has to be a string")
+		.withMessage("First name has to be a string")
 		.bail()
 		.trim()
 		.isLength({ min: 3, max: 191 })
-		.withMessage("name has to be 3-191 chars"),
+		.withMessage("Name has to be 3-191 chars"),
 
 	body("last_name")
 		.isString()
-		.withMessage("first name has to be a string")
+		.withMessage("First name has to be a string")
 		.bail()
 		.trim()
 		.isLength({ min: 3, max: 191 })
-		.withMessage("name has to be 3-191 chars"),
+		.withMessage("Name has to be 3-191 chars"),
 
-	body("email").trim().isEmail().withMessage("email has to be a valid email"),
+	body("email")
+		.trim()
+		.isEmail()
+		.withMessage("Email has to be a valid email adress")
+		.bail()
+		.custom(isEmailAvailable)
+		.withMessage("Email already exists"),
 
-	body("password").isString().withMessage("password has to be a string").isLength({ min: 6 }).withMessage("password has to be at least 6 chars"),
+	body("password")
+		.isString()
+		.withMessage("password has to be a string")
+		.bail()
+		.isLength({ min: 6 })
+		.withMessage("password has to be at least 6 chars"),
 ];
 
 export const updateUserRules = [
@@ -52,7 +53,20 @@ export const updateUserRules = [
 		.isLength({ min: 3, max: 191 })
 		.withMessage("name has to be 3-191 chars"),
 
-	body("email").optional().trim().isEmail().withMessage("email has to be a valid email (duh)").bail().custom(validateEmailDoesNotExist),
+	body("email")
+		.optional()
+		.trim()
+		.isEmail()
+		.withMessage("Email has to be a valid email adress")
+		.bail()
+		.custom(isEmailAvailable)
+		.withMessage("Email already exists"),
 
-	body("password").optional().isString().withMessage("password has to be a string").isLength({ min: 6 }).withMessage("password has to be at least 6 chars"),
+	body("password")
+		.optional()
+		.isString()
+		.withMessage("password has to be a string")
+		.bail()
+		.isLength({ min: 6 })
+		.withMessage("password has to be at least 6 chars"),
 ];

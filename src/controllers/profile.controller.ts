@@ -56,15 +56,6 @@ export const updateProfile = async (req: Request, res: Response) => {
 	const userId = req.user.id;
 
 	const validatedData: UpdateUser = matchedData(req);
-	console.log(validatedData);
-
-	if (!Object.keys(validatedData).length) {
-		res.status(400).send({
-			status: "fail",
-			data: { message: "Required fields are missing" },
-		});
-		return;
-	}
 
 	if (validatedData.password) {
 		validatedData.password = await bcrypt.hash(validatedData.password, SALT_ROUNDS);
