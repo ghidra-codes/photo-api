@@ -3,7 +3,7 @@ import { Request, Response } from "express";
 import { handlePrismaError } from "../exceptions/prisma";
 import { createAlbum, deleteAlbum, getAlbum, getAlbums, updateAlbum } from "../services/album.services";
 import { matchedData } from "express-validator";
-import { CreateAlbumRequest, UpdateAlbumRequest } from "../types/album.types";
+import { AlbumRequest } from "../types/album.types";
 
 // Create a new debug instance
 const debug = Debug("api-uppgift-1:album.controller");
@@ -42,7 +42,7 @@ export const show = async (req: Request, res: Response) => {
 
 	const albumId = Number(req.params.albumId);
 
-	if (isNaN(albumId)) {
+	if (!albumId) {
 		res.status(400).send({
 			status: "fail",
 			data: {
@@ -74,7 +74,7 @@ export const store = async (req: Request, res: Response) => {
 		throw new Error("User is not authenticated, but should be for this route.");
 	}
 
-	const validatedData: CreateAlbumRequest = matchedData(req);
+	const validatedData: AlbumRequest = matchedData(req);
 
 	try {
 		const album = await createAlbum(req.user.id, validatedData);
@@ -100,7 +100,7 @@ export const update = async (req: Request, res: Response) => {
 
 	const albumId = Number(req.params.albumId);
 
-	if (isNaN(albumId)) {
+	if (!albumId) {
 		res.status(400).send({
 			status: "fail",
 			data: {
@@ -110,7 +110,7 @@ export const update = async (req: Request, res: Response) => {
 		return;
 	}
 
-	const validatedData: UpdateAlbumRequest = matchedData(req);
+	const validatedData: AlbumRequest = matchedData(req);
 
 	try {
 		const updatedAlbum = await updateAlbum(validatedData, req.user.id, albumId);
@@ -133,7 +133,7 @@ export const destroy = async (req: Request, res: Response) => {
 
 	const albumId = Number(req.params.albumId);
 
-	if (isNaN(albumId)) {
+	if (!albumId) {
 		res.status(400).send({
 			status: "fail",
 			data: {

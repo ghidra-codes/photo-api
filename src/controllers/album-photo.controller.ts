@@ -4,6 +4,7 @@ import { handlePrismaError } from "../exceptions/prisma";
 import { PhotoId } from "../types/photo.types";
 import { getPhoto } from "../services/photo.services";
 import { addPhotoToAlbum, deletePhotoFromAlbum, getAlbum } from "../services/album.services";
+import { containsId } from "../helpers/validate.id";
 
 // Create a new debug instance
 const debug = Debug("api-uppgift-1:album-photo.controller");
@@ -18,7 +19,7 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 
 	const albumId = Number(req.params.albumId);
 
-	if (isNaN(albumId)) {
+	if (!albumId) {
 		res.status(400).send({
 			status: "fail",
 			data: {
@@ -47,6 +48,16 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 		return;
 	}
 
+	if (!containsId(req.body)) {
+		res.status(400).send({
+			status: "fail",
+			data: {
+				message: "Request body must contain { id: number }, either as a single object or an array of objects",
+			},
+		});
+		return;
+	}
+
 	try {
 		const updatedAlbum = await addPhotoToAlbum(req.user.id, albumId, req.body);
 
@@ -69,11 +80,21 @@ export const unlink = async (req: Request, res: Response) => {
 	const albumId = Number(req.params.albumId);
 	const photoId = Number(req.params.photoId);
 
-	if (isNaN(albumId) || isNaN(photoId)) {
+	if (!albumId) {
 		res.status(400).send({
 			status: "fail",
 			data: {
-				message: "Album ID or Photo ID is not valid",
+				message: "Album ID is not valid",
+			},
+		});
+		return;
+	}
+
+	if (!photoId) {
+		res.status(400).send({
+			status: "fail",
+			data: {
+				message: "Photo ID is not valid",
 			},
 		});
 		return;

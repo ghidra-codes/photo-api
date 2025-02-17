@@ -9,7 +9,13 @@ export const createPhotoRules = [
 		.isLength({ min: 3, max: 191 })
 		.withMessage("Title must be between 3 and 191 characters"),
 
-	body("url").isString().withMessage("URL has to be a string").bail().isURL().withMessage("URL must be a valid URL"),
+	body("url")
+		.isString()
+		.withMessage("URL has to be a string")
+		.bail()
+		.trim()
+		.isURL()
+		.withMessage("URL must be a valid URL"),
 
 	body("comment")
 		.optional()
@@ -31,7 +37,14 @@ export const updatePhotoRules = [
 		.isLength({ min: 3, max: 191 })
 		.withMessage("Title must be between 3 and 191 characters"),
 
-	body("url").optional().isString().withMessage("URL has to be a string").bail().isURL().withMessage("URL must be a valid URL"),
+	body("url")
+		.optional()
+		.isString()
+		.withMessage("URL has to be a string")
+		.bail()
+		.trim()
+		.isURL()
+		.withMessage("URL must be a valid URL"),
 
 	body("comment")
 		.optional()

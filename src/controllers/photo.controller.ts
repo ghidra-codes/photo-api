@@ -46,7 +46,7 @@ export const show = async (req: Request, res: Response) => {
 
 	const photoId = Number(req.params.photoId);
 
-	if (isNaN(photoId)) {
+	if (!photoId) {
 		res.status(400).send({
 			status: "fail",
 			data: {
@@ -108,7 +108,7 @@ export const update = async (req: Request, res: Response) => {
 
 	const photoId = Number(req.params.photoId);
 
-	if (isNaN(photoId)) {
+	if (!photoId) {
 		res.status(400).send({
 			status: "fail",
 			data: {
@@ -143,7 +143,7 @@ export const destroy = async (req: Request, res: Response) => {
 
 	const photoId = Number(req.params.photoId);
 
-	if (isNaN(photoId)) {
+	if (!photoId) {
 		res.status(400).send({
 			status: "fail",
 			data: {

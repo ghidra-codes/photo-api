@@ -1,10 +1,8 @@
 import express from "express";
 import { index, show, store, update, destroy } from "../controllers/album.controller";
 import { validateRequest } from "../middlewares/validate.request";
-import { createAlbumRules, updateAlbumRules } from "../validations/album.validations";
+import { AlbumRules } from "../validations/album.validations";
 import { link, unlink } from "../controllers/album-photo.controller";
-import { validateNonEmptyBody } from "../middlewares/validate.body";
-import { UpdateAlbumRequest } from "../types/album.types";
 const router = express.Router();
 
 /**
@@ -28,7 +26,7 @@ router.get("/:albumId", show);
  */
 router.post(
 	"/",
-	createAlbumRules,
+	AlbumRules,
 	validateRequest,
 	store
 );
@@ -40,8 +38,7 @@ router.post(
  */
 router.patch(
 	"/:albumId",
-	validateNonEmptyBody<UpdateAlbumRequest>,
-	updateAlbumRules,
+	AlbumRules,
 	validateRequest,
 	update
 );
