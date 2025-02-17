@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import Debug from "debug";
 import { Request, Response } from "express";
-import { UpdateUser } from "../types/user.types";
+import { UpdateUserRequest } from "../types/user.types";
 import { matchedData } from "express-validator";
 import { getUserById, updateUser } from "../services/user.services";
 import { handlePrismaError } from "../exceptions/prisma";
@@ -55,7 +55,7 @@ export const updateProfile = async (req: Request, res: Response) => {
 
 	const userId = req.user.id;
 
-	const validatedData: UpdateUser = matchedData(req);
+	const validatedData: UpdateUserRequest = matchedData(req);
 
 	if (validatedData.password) {
 		validatedData.password = await bcrypt.hash(validatedData.password, SALT_ROUNDS);

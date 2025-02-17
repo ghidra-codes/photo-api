@@ -3,6 +3,7 @@ import { updateUserRules } from "../validations/user.validations";
 import { validateRequest } from "../middlewares/validate.request";
 import { getProfile, updateProfile } from "../controllers/profile.controller";
 import { validateNonEmptyBody } from "../middlewares/validate.body";
+import { UpdateUserRequest } from "../types/user.types";
 
 const router = express.Router();
 
@@ -16,7 +17,7 @@ router.get("/", getProfile);
  */
 router.patch(
 	"/",
-	validateNonEmptyBody,
+	validateNonEmptyBody<UpdateUserRequest>,
 	updateUserRules,
 	validateRequest,
 	updateProfile

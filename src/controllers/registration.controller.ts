@@ -2,7 +2,7 @@ import bcrypt from "bcrypt";
 import Debug from "debug";
 import { Request, Response } from "express";
 import { matchedData } from "express-validator";
-import { RegisterUser } from "../types/user.types";
+import { RegisterUserRequest } from "../types/user.types";
 import { registerUser } from "../services/user.services";
 import { handlePrismaError } from "../exceptions/prisma";
 
@@ -18,7 +18,7 @@ const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;
  * POST /register
  */
 export const register = async (req: Request, res: Response) => {
-	const validatedData: RegisterUser = matchedData(req);
+	const validatedData: RegisterUserRequest = matchedData(req);
 
 	debug(validatedData);
 

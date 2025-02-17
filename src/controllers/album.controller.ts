@@ -3,7 +3,7 @@ import { Request, Response } from "express";
 import { handlePrismaError } from "../exceptions/prisma";
 import { createAlbum, deleteAlbum, getAlbum, getAlbums, updateAlbum } from "../services/album.services";
 import { matchedData } from "express-validator";
-import { CreateAlbum, UpdateAlbum } from "../types/album.types";
+import { CreateAlbumRequest, UpdateAlbumRequest } from "../types/album.types";
 
 // Create a new debug instance
 const debug = Debug("api-uppgift-1:album.controller");
@@ -74,7 +74,7 @@ export const store = async (req: Request, res: Response) => {
 		throw new Error("User is not authenticated, but should be for this route.");
 	}
 
-	const validatedData: CreateAlbum = matchedData(req);
+	const validatedData: CreateAlbumRequest = matchedData(req);
 
 	try {
 		const album = await createAlbum(req.user.id, validatedData);
@@ -110,7 +110,7 @@ export const update = async (req: Request, res: Response) => {
 		return;
 	}
 
-	const validatedData: UpdateAlbum = matchedData(req);
+	const validatedData: UpdateAlbumRequest = matchedData(req);
 
 	try {
 		const updatedAlbum = await updateAlbum(validatedData, req.user.id, albumId);

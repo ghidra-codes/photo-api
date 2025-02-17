@@ -1,11 +1,12 @@
-import { CustomValidator } from "express-validator";
 import { getUserByEmail } from "../services/user.services";
 
-export const isEmailAvailable: CustomValidator = async (value: string) => {
-	const user = await getUserByEmail(value);
+export const isEmailAvailable = async (email: string) => {
+	const lowercaseEmail = email.toLowerCase();
+	const user = await getUserByEmail(lowercaseEmail);
 
 	if (user) {
 		throw new Error("Email already exists");
 	}
+
 	return true;
 };

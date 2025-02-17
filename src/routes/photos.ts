@@ -3,6 +3,7 @@ import { index, show, store, update, destroy } from "../controllers/photo.contro
 import { createPhotoRules, updatePhotoRules } from "../validations/photo.validations";
 import { validateRequest } from "../middlewares/validate.request";
 import { validateNonEmptyBody } from "../middlewares/validate.body";
+import { UpdatePhotoRequest } from "../types/photo.types";
 const router = express.Router();
 
 /**
@@ -38,7 +39,7 @@ router.post(
  */
 router.patch(
 	"/:photoId",
-	validateNonEmptyBody,
+	validateNonEmptyBody<UpdatePhotoRequest>,
 	updatePhotoRules,
 	validateRequest,
 	update

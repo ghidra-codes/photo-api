@@ -4,6 +4,7 @@ import { validateRequest } from "../middlewares/validate.request";
 import { createAlbumRules, updateAlbumRules } from "../validations/album.validations";
 import { link, unlink } from "../controllers/album-photo.controller";
 import { validateNonEmptyBody } from "../middlewares/validate.body";
+import { UpdateAlbumRequest } from "../types/album.types";
 const router = express.Router();
 
 /**
@@ -39,7 +40,7 @@ router.post(
  */
 router.patch(
 	"/:albumId",
-	validateNonEmptyBody,
+	validateNonEmptyBody<UpdateAlbumRequest>,
 	updateAlbumRules,
 	validateRequest,
 	update

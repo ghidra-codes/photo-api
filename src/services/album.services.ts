@@ -1,5 +1,5 @@
 import prisma from "../prisma";
-import { CreateAlbum, UpdateAlbum } from "../types/album.types";
+import { CreateAlbumRequest, UpdateAlbumRequest } from "../types/album.types";
 import { PhotoId } from "../types/photo.types";
 
 export const getAlbums = (userId: number) => {
@@ -25,7 +25,7 @@ export const getAlbum = (userId: number, albumId: number) => {
 	});
 };
 
-export const createAlbum = (userId: number, data: CreateAlbum) => {
+export const createAlbum = (userId: number, data: CreateAlbumRequest) => {
 	return prisma.album.create({
 		data: {
 			...data,
@@ -34,7 +34,7 @@ export const createAlbum = (userId: number, data: CreateAlbum) => {
 	});
 };
 
-export const updateAlbum = (data: UpdateAlbum, userId: number, albumId: number) => {
+export const updateAlbum = (data: UpdateAlbumRequest, userId: number, albumId: number) => {
 	return prisma.album.update({
 		where: {
 			id: albumId,

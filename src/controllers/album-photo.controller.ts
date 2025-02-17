@@ -28,6 +28,15 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 		return;
 	}
 
+	try {
+		await getAlbum(req.user.id, albumId);
+	} catch (err) {
+		debug("Error when trying to get album: %O", err);
+		const { status_code, body } = handlePrismaError(err, "Album");
+		res.status(status_code).send(body);
+		return;
+	}
+
 	if (!Object.keys(req.body).length) {
 		res.status(400).send({
 			status: "fail",
@@ -35,15 +44,6 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 				message: "Request body cannot be empty",
 			},
 		});
-		return;
-	}
-
-	try {
-		await getAlbum(req.user.id, albumId);
-	} catch (err) {
-		debug("Error when trying to get album: %O", err);
-		const { status_code, body } = handlePrismaError(err, "Album");
-		res.status(status_code).send(body);
 		return;
 	}
 

@@ -2,7 +2,7 @@ import Debug from "debug";
 import { Request, Response } from "express";
 import { handlePrismaError } from "../exceptions/prisma";
 import { createPhoto, deletePhoto, getPhoto, getPhotos, updatePhoto } from "../services/photo.services";
-import { CreatePhoto, UpdatePhoto } from "../types/photo.types";
+import { CreatePhotoRequest, UpdatePhotoRequest } from "../types/photo.types";
 import { matchedData } from "express-validator";
 
 // Create a new debug instance
@@ -80,7 +80,7 @@ export const store = async (req: Request, res: Response) => {
 		throw new Error("User is not authenticated, but should be for this route.");
 	}
 
-	const validatedData: CreatePhoto = matchedData(req);
+	const validatedData: CreatePhotoRequest = matchedData(req);
 
 	try {
 		const photo = await createPhoto(req.user.id, validatedData);
@@ -118,7 +118,7 @@ export const update = async (req: Request, res: Response) => {
 		return;
 	}
 
-	const validatedData: UpdatePhoto = matchedData(req);
+	const validatedData: UpdatePhotoRequest = matchedData(req);
 
 	try {
 		const updatedPhoto = await updatePhoto(validatedData, req.user.id, photoId);

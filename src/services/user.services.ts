@@ -1,5 +1,5 @@
 import prisma from "../prisma";
-import { RegisterUser, UpdateUser } from "../types/user.types";
+import { RegisterUserRequest, UpdateUserRequest } from "../types/user.types";
 
 export const getUserByEmail = (email: string) => {
 	return prisma.user.findUnique({
@@ -17,13 +17,13 @@ export const getUserById = (userId: number) => {
 	});
 };
 
-export const registerUser = (data: RegisterUser) => {
+export const registerUser = (data: RegisterUserRequest) => {
 	return prisma.user.create({
 		data,
 	});
 };
 
-export const updateUser = (userId: number, data: UpdateUser) => {
+export const updateUser = (userId: number, data: UpdateUserRequest) => {
 	return prisma.user.update({
 		where: {
 			id: userId,

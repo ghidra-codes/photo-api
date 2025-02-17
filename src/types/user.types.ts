@@ -1,5 +1,5 @@
 import { User } from "@prisma/client";
 
-export type RegisterUser = Omit<User, "id">;
+export type RegisterUserRequest = Omit<User, "id">;
 
-export type UpdateUser = Partial<RegisterUser>;
+export type UpdateUserRequest = Partial<RegisterUserRequest>;
