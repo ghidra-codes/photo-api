@@ -2,7 +2,16 @@
  * Main application routes
  */
 import express from "express";
-import resourceRouter from "./_router";
+import { register } from "../controllers/registration.controller";
+import { registerUserRules } from "../validations/user.validations";
+import { validateRequest } from "../middlewares/validate.request";
+import { loginRules } from "../validations/auth.validations";
+import { login, refresh } from "../controllers/auth.controller";
+import { validateAccessToken } from "../middlewares/auth/jwt";
+import profileRouter from "./profile";
+import photosRouter from "./photos";
+import albumsRouter from "./albums";
+
 const router = express.Router();
 
 /**
@@ -15,9 +24,26 @@ router.get("/", (_req, res) => {
 });
 
 /**
- * [EXAMPLE] /resource
+ * Resource routes
  */
-// router.use('/resource', resourceRouter);
+router.use("/profile", validateAccessToken, profileRouter);
+router.use("/photos", validateAccessToken, validateRequest, photosRouter);
+router.use("/albums", validateAccessToken, validateRequest, albumsRouter);
+
+/**
+ * Register a user
+ */
+router.post("/register", registerUserRules, validateRequest, register);
+
+/**
+ * Login user
+ */
+router.post("/login", loginRules, validateRequest, login);
+
+/**
+ * Refresh user authentication
+ */
+router.post("/refresh", refresh);
 
 /**
  * Catch-all route handler
@@ -28,7 +54,7 @@ router.use((req, res) => {
 		status: "fail",
 		data: {
 			message: `Cannot ${req.method} ${req.path}`,
-		}
+		},
 	});
 });
 

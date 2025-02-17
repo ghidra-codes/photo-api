@@ -3,6 +3,11 @@ import * as dotenv from "dotenv";
 // Initialize dotenv so it reads our `.env`-file
 dotenv.config();
 
+import { ValidateEnvVariables } from "./src/helpers/validate.env";
+
+// Checking that crucial environment variables exist
+ValidateEnvVariables("ACCESS_TOKEN_SECRET", "REFRESH_TOKEN_SECRET", "DATABASE_URL");
+
 import app from "./src/app";
 import Debug from "debug";
 import http from "http";
@@ -11,7 +16,7 @@ import http from "http";
 const PORT = Number(process.env.PORT) || 3000;
 
 // Create a new debug instance
-const debug = Debug("prisma-boilerplate:server");
+const debug = Debug("api-uppgift-1:server");
 
 /**
  * Create HTTP server.

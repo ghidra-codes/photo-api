@@ -7,34 +7,29 @@ import { handlePrismaError } from "../exceptions/prisma";
 import prisma from "../prisma";
 
 // Create a new debug instance
-const debug = Debug('prisma-boilerplate:I_AM_LAZY_AND_HAVE_NOT_CHANGED_THIS_😛');
+const debug = Debug("api-uppgift-1:current_file_name_here");
 
 /**
  * Get all resources
  */
-export const index = async (req: Request, res: Response) => {
-}
+export const index = async (req: Request, res: Response) => {};
 
 /**
  * Get a single resource
  */
-export const show = async (req: Request, res: Response) => {
-}
+export const show = async (req: Request, res: Response) => {};
 
 /**
  * Create a resource
  */
-export const store = async (req: Request, res: Response) => {
-}
+export const store = async (req: Request, res: Response) => {};
 
 /**
  * Update a resource
  */
-export const update = async (req: Request, res: Response) => {
-}
+export const update = async (req: Request, res: Response) => {};
 
 /**
  * Delete a resource
  */
-export const destroy = async (req: Request, res: Response) => {
-}
+export const destroy = async (req: Request, res: Response) => {};

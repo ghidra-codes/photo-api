@@ -1,10 +1,12 @@
 import cors from "cors";
+import cookieParser from "cookie-parser";
 import express from "express";
 import morgan from "morgan";
-import rootRouter from "./routes/index";
+import rootRouter from "./routes";
 
 const app = express();
 app.use(cors());
+app.use(cookieParser());
 app.use(express.json());
 app.use(morgan("dev"));
 

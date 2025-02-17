@@ -6,3 +6,34 @@ datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
+
+model User {
+  id         Int      @id @default(autoincrement()) @db.UnsignedInt
+  email      String   @unique
+  password   String
+  first_name String
+  last_name  String
+
+  photos     Photo[]
+  albums     Album[]
+}
+
+model Album {
+  id         Int      @id @default(autoincrement()) @db.UnsignedInt
+  userId     Int      @db.UnsignedInt
+  title      String
+
+  photos     Photo[]  @relation("AlbumPhotos")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Photo {
+  id         Int      @id @default(autoincrement()) @db.UnsignedInt
+  userId     Int      @db.UnsignedInt
+  title      String
+  url        String
+  comment    String?
+
+  albums     Album[]  @relation("AlbumPhotos")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
