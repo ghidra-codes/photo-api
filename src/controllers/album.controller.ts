@@ -26,7 +26,7 @@ export const index = async (req: Request, res: Response) => {
 			data: albums,
 		});
 	} catch (err) {
-		debug("Error when trying to get authenticated user %d Albums: %O", userId, err);
+		debug("Error when trying to get authenticated user %d albums: %O", req.user.email, err);
 		const { status_code, body } = handlePrismaError(err);
 		res.status(status_code).send(body);
 	}
@@ -41,7 +41,6 @@ export const show = async (req: Request, res: Response) => {
 	}
 
 	const albumId = Number(req.params.albumId);
-
 	if (!albumId) {
 		res.status(400).send({
 			status: "fail",
@@ -60,7 +59,7 @@ export const show = async (req: Request, res: Response) => {
 			data: album,
 		});
 	} catch (err) {
-		debug("Error when trying to get authenticated user %d Album: %O", req.user.email, err);
+		debug("Error when trying to get authenticated user %d album: %O", req.user.email, err);
 		const { status_code, body } = handlePrismaError(err, "Album");
 		res.status(status_code).send(body);
 	}
@@ -99,7 +98,6 @@ export const update = async (req: Request, res: Response) => {
 	}
 
 	const albumId = Number(req.params.albumId);
-
 	if (!albumId) {
 		res.status(400).send({
 			status: "fail",
@@ -132,7 +130,6 @@ export const destroy = async (req: Request, res: Response) => {
 	}
 
 	const albumId = Number(req.params.albumId);
-
 	if (!albumId) {
 		res.status(400).send({
 			status: "fail",

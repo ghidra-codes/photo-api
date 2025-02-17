@@ -18,7 +18,6 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 	}
 
 	const albumId = Number(req.params.albumId);
-
 	if (!albumId) {
 		res.status(400).send({
 			status: "fail",

@@ -56,7 +56,6 @@ export const updateProfile = async (req: Request, res: Response) => {
 	const userId = req.user.id;
 
 	const validatedData: UpdateUserRequest = matchedData(req);
-
 	if (validatedData.password) {
 		validatedData.password = await bcrypt.hash(validatedData.password, SALT_ROUNDS);
 	}
@@ -69,7 +68,7 @@ export const updateProfile = async (req: Request, res: Response) => {
 			data: user,
 		});
 	} catch (err) {
-		debug("Error when trying to update authenticated user %d: %O", userId, err);
+		debug("Error when trying to update user %d: %O", userId, err);
 		const { status_code, body } = handlePrismaError(err);
 		res.status(status_code).send(body);
 	}

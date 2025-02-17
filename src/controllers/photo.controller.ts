@@ -28,7 +28,7 @@ export const index = async (req: Request, res: Response) => {
 			data: photos,
 		});
 	} catch (err) {
-		debug("Error when trying to get authenticated user %d Photos: %O", req.user.email, err);
+		debug("Error when trying to get authenticated user %s photos: %O", req.user.email, err);
 		const { status_code, body } = handlePrismaError(err);
 		res.status(status_code).send(body);
 	}
@@ -45,7 +45,6 @@ export const show = async (req: Request, res: Response) => {
 	}
 
 	const photoId = Number(req.params.photoId);
-
 	if (!photoId) {
 		res.status(400).send({
 			status: "fail",
@@ -64,7 +63,7 @@ export const show = async (req: Request, res: Response) => {
 			data: photo,
 		});
 	} catch (err) {
-		debug("Error when trying to get %d Photo: %O", req.user.email, err);
+		debug("Error when trying to get %s photo: %O", req.user.email, err);
 		const { status_code, body } = handlePrismaError(err, "Photo");
 		res.status(status_code).send(body);
 	}
@@ -107,7 +106,6 @@ export const update = async (req: Request, res: Response) => {
 	}
 
 	const photoId = Number(req.params.photoId);
-
 	if (!photoId) {
 		res.status(400).send({
 			status: "fail",
@@ -142,7 +140,6 @@ export const destroy = async (req: Request, res: Response) => {
 	}
 
 	const photoId = Number(req.params.photoId);
-
 	if (!photoId) {
 		res.status(400).send({
 			status: "fail",

@@ -33,30 +33,48 @@ export const login = async (req: Request, res: Response) => {
 	const { email, password }: LoginRequestBody = matchedData(req);
 
 	const user = await getUserByEmail(email);
-
-	if (!user || !(await isPasswordCorrect(password, user.password))) {
+	if (!user) {
 		debug("Authorization failed for user %s", email);
 		res.status(401).send({
 			status: "fail",
-			data: { message: "Authorization required" },
+			data: { message: "No account found with that email address" },
 		});
 		return;
 	}
 
-	const payload: JwtAccessTokenPayload = {
+	try {
+		const isPasswordValid = await isPasswordCorrect(password, user.password);
+		if (!isPasswordValid) {
+			debug("Authorization failed for user %s", email);
+			res.status(401).send({
+				status: "fail",
+				data: { message: "Password was incorrect. Please try again" },
+			});
+			return;
+		}
+	} catch (err) {
+		debug("Error occurred while comparing passwords for user %s: %O", email, err);
+		res.status(500).send({
+			status: "error",
+			data: { message: "Internal server error" },
+		});
+		return;
+	}
+
+	const access_payload: JwtAccessTokenPayload = {
 		id: user.id,
 		first_name: user.first_name,
 		last_name: user.last_name,
 		email: user.email,
 	};
 
-	const access_token = jwt.sign(payload, ACCESS_TOKEN_SECRET, {
-		expiresIn: ACCESS_TOKEN_LIFETIME,
-	});
-
 	const refresh_payload: JwtRefreshTokenPayload = {
 		id: user.id,
 	};
+
+	const access_token = jwt.sign(access_payload, ACCESS_TOKEN_SECRET, {
+		expiresIn: ACCESS_TOKEN_LIFETIME,
+	});
 
 	const refresh_token = jwt.sign(refresh_payload, REFRESH_TOKEN_SECRET, {
 		expiresIn: REFRESH_TOKEN_LIFETIME,
@@ -88,7 +106,7 @@ export const refresh = async (req: Request, res: Response) => {
 		debug("No refresh token found in cookies");
 		res.status(401).send({
 			status: "fail",
-			data: { message: "Authorization required" },
+			data: { message: "Refresh token is required" },
 		});
 		return;
 	}
@@ -110,7 +128,7 @@ export const refresh = async (req: Request, res: Response) => {
 
 		res.status(401).send({
 			status: "fail",
-			data: { message: "Authorization denied" },
+			data: { message: "Invalid refresh token" },
 		});
 		return;
 	}
@@ -119,9 +137,9 @@ export const refresh = async (req: Request, res: Response) => {
 
 	if (!user) {
 		debug("User with id %d does not exist", refresh_payload.id);
-		res.status(401).send({
+		res.status(404).send({
 			status: "fail",
-			data: { message: "Authorization required" },
+			data: { message: "User not found" },
 		});
 		return;
 	}
