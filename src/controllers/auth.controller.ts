@@ -25,8 +25,6 @@ interface LoginRequestBody {
 
 /**
  * Log in a user
- *
- * POST /login
  */
 export const login = async (req: Request, res: Response) => {
 	const { email, password }: LoginRequestBody = matchedData(req);
@@ -95,8 +93,6 @@ export const login = async (req: Request, res: Response) => {
 
 /**
  * Creates a new access_token via refresh_token cookie
- *
- * POST /refresh
  */
 export const refresh = async (req: Request, res: Response) => {
 	const refresh_token = (req.cookies as { refresh_token?: string }).refresh_token;

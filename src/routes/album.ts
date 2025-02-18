@@ -3,6 +3,10 @@ import { index, show, store, update, destroy } from "../controllers/album.contro
 import { validateRequest } from "../middlewares/validate.request";
 import { AlbumRules } from "../validations/album.validations";
 import { link, unlink } from "../controllers/album-photo.controller";
+
+/**
+ * Router for handling user album-related requests.
+ */
 const router = express.Router();
 
 /**
@@ -24,24 +28,14 @@ router.get("/:albumId", show);
  *
  * Create a album
  */
-router.post(
-	"/",
-	AlbumRules,
-	validateRequest,
-	store
-);
+router.post("/", AlbumRules, validateRequest, store);
 
 /**
  * PATCH /albums/:albumId
  *
  * Update a album
  */
-router.patch(
-	"/:albumId",
-	AlbumRules,
-	validateRequest,
-	update
-);
+router.patch("/:albumId", AlbumRules, validateRequest, update);
 
 /**
  * DELETE /albums/:albumId
@@ -53,7 +47,7 @@ router.delete("/:albumId", destroy);
 /**
  * POST /albums/:albumId/photos
  *
- * Add a photo to a album
+ * Add photo(s) to a album
  */
 router.post("/:albumId/photos", link);
 

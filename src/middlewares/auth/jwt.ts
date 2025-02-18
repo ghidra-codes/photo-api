@@ -7,6 +7,13 @@ import { ACCESS_TOKEN_SECRET } from "../../config";
 
 const debug = Debug("api-uppgift-1:jwt");
 
+/**
+ * Middleware that validates a Bearer access token from the request Authorization header.
+ *
+ * If valid, attaches the decoded user information to the request object and calls `next()`.
+ *
+ * Sends a 401 response if the token is missing, invalid, or expired.
+ */
 export const validateAccessToken = async (req: Request, res: Response, next: NextFunction) => {
 	let token: string | undefined;
 

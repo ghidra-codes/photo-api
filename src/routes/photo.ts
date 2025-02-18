@@ -4,6 +4,10 @@ import { createPhotoRules, updatePhotoRules } from "../validations/photo.validat
 import { validateRequest } from "../middlewares/validate.request";
 import { validateNonEmptyBody } from "../middlewares/validate.body";
 import { UpdatePhotoRequest } from "../types/photo.types";
+
+/**
+ * Router for handling user photo-related requests.
+ */
 const router = express.Router();
 
 /**
@@ -25,25 +29,14 @@ router.get("/:photoId", show);
  *
  * Create a photo
  */
-router.post(
-	"/",
-	createPhotoRules,
-	validateRequest,
-	store
-);
+router.post("/", createPhotoRules, validateRequest, store);
 
 /**
  * PATCH /photos/:photoId
  *
  * Update a photo
  */
-router.patch(
-	"/:photoId",
-	validateNonEmptyBody<UpdatePhotoRequest>,
-	updatePhotoRules,
-	validateRequest,
-	update
-);
+router.patch("/:photoId", validateNonEmptyBody<UpdatePhotoRequest>, updatePhotoRules, validateRequest, update);
 
 /**
  * DELETE /photos/:photoId

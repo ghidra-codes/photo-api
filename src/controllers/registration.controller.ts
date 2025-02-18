@@ -14,8 +14,6 @@ const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;
 
 /**
  * Register a new user
- *
- * POST /register
  */
 export const register = async (req: Request, res: Response) => {
 	const validatedData: RegisterUserRequest = matchedData(req);

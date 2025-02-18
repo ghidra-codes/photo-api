@@ -10,8 +10,6 @@ const debug = Debug("api-uppgift-1:photo.controller");
 
 /**
  * Get all user photos
- *
- * GET /photos
  */
 export const index = async (req: Request, res: Response) => {
 	if (!req.user) {
@@ -36,8 +34,6 @@ export const index = async (req: Request, res: Response) => {
 
 /**
  * Get a single user photo
- *
- * GET /photos/:photoId
  */
 export const show = async (req: Request, res: Response) => {
 	if (!req.user) {
@@ -71,8 +67,6 @@ export const show = async (req: Request, res: Response) => {
 
 /**
  * Create a user photo
- *
- * POST /photos
  */
 export const store = async (req: Request, res: Response) => {
 	if (!req.user) {
@@ -97,8 +91,6 @@ export const store = async (req: Request, res: Response) => {
 
 /**
  * Update a user photo
- *
- * PATCH /photos/:photoId
  */
 export const update = async (req: Request, res: Response) => {
 	if (!req.user) {
@@ -131,8 +123,6 @@ export const update = async (req: Request, res: Response) => {
 
 /**
  * Delete a user photo
- *
- * DELETE /photos/photoId
  */
 export const destroy = async (req: Request, res: Response) => {
 	if (!req.user) {

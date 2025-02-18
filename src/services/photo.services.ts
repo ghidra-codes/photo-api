@@ -1,6 +1,9 @@
 import prisma from "../prisma";
 import { CreatePhotoRequest, UpdatePhotoRequest } from "../types/photo.types";
 
+/**
+ * Fetches all photos for a given user.
+ */
 export const getPhotos = (userId: number) => {
 	return prisma.photo.findMany({
 		where: {
@@ -9,6 +12,9 @@ export const getPhotos = (userId: number) => {
 	});
 };
 
+/**
+ * Fetches a specific photo by ID for a given user.
+ */
 export const getPhoto = (userId: number, photoId: number) => {
 	return prisma.photo.findUniqueOrThrow({
 		where: {
@@ -18,6 +24,9 @@ export const getPhoto = (userId: number, photoId: number) => {
 	});
 };
 
+/**
+ * Creates a new photo for a user.
+ */
 export const createPhoto = (userId: number, data: CreatePhotoRequest) => {
 	return prisma.photo.create({
 		data: {
@@ -27,6 +36,9 @@ export const createPhoto = (userId: number, data: CreatePhotoRequest) => {
 	});
 };
 
+/**
+ * Updates an existing photo for a given user.
+ */
 export const updatePhoto = (data: UpdatePhotoRequest, userId: number, photoId: number) => {
 	return prisma.photo.update({
 		where: {
@@ -37,6 +49,9 @@ export const updatePhoto = (data: UpdatePhotoRequest, userId: number, photoId: n
 	});
 };
 
+/**
+ * Deletes a photo for a given user.
+ */
 export const deletePhoto = async (userId: number, photoId: number) => {
 	return prisma.photo.delete({
 		where: {

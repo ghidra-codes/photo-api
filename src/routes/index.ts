@@ -29,16 +29,22 @@ router.use("/albums", validateAccessToken, validateRequest, albumsRouter);
 
 /**
  * Register a user
+ *
+ * POST /register
  */
 router.post("/register", registerUserRules, validateRequest, register);
 
 /**
  * Login user
+ *
+ * POST /login
  */
 router.post("/login", loginRules, validateRequest, login);
 
 /**
  * Refresh user authentication
+ *
+ * POST /refresh
  */
 router.post("/refresh", refresh);
 

@@ -2,6 +2,9 @@ import prisma from "../prisma";
 import { AlbumRequest } from "../types/album.types";
 import { PhotoId } from "../types/photo.types";
 
+/**
+ * Fetches all albums for a given user.
+ */
 export const getAlbums = (userId: number) => {
 	return prisma.album.findMany({
 		where: {
@@ -13,6 +16,9 @@ export const getAlbums = (userId: number) => {
 	});
 };
 
+/**
+ * Fetches a specific album by ID for a given user.
+ */
 export const getAlbum = (userId: number, albumId: number) => {
 	return prisma.album.findUniqueOrThrow({
 		where: {
@@ -25,6 +31,9 @@ export const getAlbum = (userId: number, albumId: number) => {
 	});
 };
 
+/**
+ * Creates a new album for a user.
+ */
 export const createAlbum = (userId: number, data: AlbumRequest) => {
 	return prisma.album.create({
 		data: {
@@ -34,6 +43,9 @@ export const createAlbum = (userId: number, data: AlbumRequest) => {
 	});
 };
 
+/**
+ * Updates an existing album for a given user.
+ */
 export const updateAlbum = (data: AlbumRequest, userId: number, albumId: number) => {
 	return prisma.album.update({
 		where: {
@@ -44,6 +56,9 @@ export const updateAlbum = (data: AlbumRequest, userId: number, albumId: number)
 	});
 };
 
+/**
+ * Deletes an album for a given user.
+ */
 export const deleteAlbum = async (userId: number, albumId: number) => {
 	return prisma.album.delete({
 		where: {
@@ -53,6 +68,9 @@ export const deleteAlbum = async (userId: number, albumId: number) => {
 	});
 };
 
+/**
+ * Adds photo(s) to a specific album for a user.
+ */
 export const addPhotoToAlbum = async (userId: number, albumId: number, photoIdOrIds: PhotoId | PhotoId[]) => {
 	return prisma.album.update({
 		where: {
@@ -70,6 +88,9 @@ export const addPhotoToAlbum = async (userId: number, albumId: number, photoIdOr
 	});
 };
 
+/**
+ * Removes a photo from a specific album for a user.
+ */
 export const deletePhotoFromAlbum = async (userId: number, albumId: number, photoId: number) => {
 	return prisma.album.update({
 		where: {

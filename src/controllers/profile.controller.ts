@@ -13,9 +13,7 @@ const debug = Debug("prisma-books:profile.controller");
 const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;
 
 /**
- * Get a user profile
- *
- * GET /profile
+ * Get user profile
  */
 export const getProfile = async (req: Request, res: Response) => {
 	if (!req.user) {
@@ -44,9 +42,7 @@ export const getProfile = async (req: Request, res: Response) => {
 };
 
 /**
- * Update a user profile
- *
- * PATCH /profile
+ * Update user profile
  */
 export const updateProfile = async (req: Request, res: Response) => {
 	if (!req.user) {

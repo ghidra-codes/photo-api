@@ -9,7 +9,7 @@ import { AlbumRequest } from "../types/album.types";
 const debug = Debug("api-uppgift-1:album.controller");
 
 /**
- * Get all albums
+ * Get all user albums
  */
 export const index = async (req: Request, res: Response) => {
 	if (!req.user) {
@@ -33,7 +33,7 @@ export const index = async (req: Request, res: Response) => {
 };
 
 /**
- * Get a single album
+ * Get a single user album
  */
 export const show = async (req: Request, res: Response) => {
 	if (!req.user) {
@@ -66,7 +66,7 @@ export const show = async (req: Request, res: Response) => {
 };
 
 /**
- * Create a album
+ * Create a user album
  */
 export const store = async (req: Request, res: Response) => {
 	if (!req.user) {
@@ -90,7 +90,7 @@ export const store = async (req: Request, res: Response) => {
 };
 
 /**
- * Update a album
+ * Update a user album
  */
 export const update = async (req: Request, res: Response) => {
 	if (!req.user) {
@@ -122,7 +122,7 @@ export const update = async (req: Request, res: Response) => {
 };
 
 /**
- * Delete a album
+ * Delete a user album
  */
 export const destroy = async (req: Request, res: Response) => {
 	if (!req.user) {

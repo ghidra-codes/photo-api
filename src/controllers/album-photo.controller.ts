@@ -10,7 +10,7 @@ import { containsId } from "../helpers/validate.id";
 const debug = Debug("api-uppgift-1:album-photo.controller");
 
 /**
- * Add photo(s) to a album
+ * Add photo(s) to a user album
  */
 export const link = async (req: Request<{ albumId: number }, void, PhotoId | PhotoId[]>, res: Response) => {
 	if (!req.user) {
@@ -69,7 +69,7 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 };
 
 /**
- * Remove photo(s) from album
+ * Delete a photo from a user album
  */
 export const unlink = async (req: Request, res: Response) => {
 	if (!req.user) {
