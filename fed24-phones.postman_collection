@@ -840,7 +840,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"email\": \"email@some.se\",\r\n    \"password\": \"password\",\r\n    \"first_name\": \"Alexander\",\r\n    \"last_name\": \"Kallin\"\r\n}",
+					"raw": "{\r\n    \"email\": \"email@adress.se\",\r\n    \"password\": \"password\",\r\n    \"first_name\": \"Alexander\",\r\n    \"last_name\": \"Kallin\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
