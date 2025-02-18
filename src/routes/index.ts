@@ -1,6 +1,3 @@
-/**
- * Main application routes
- */
 import express from "express";
 import { register } from "../controllers/registration.controller";
 import { registerUserRules } from "../validations/user.validations";
@@ -9,8 +6,8 @@ import { loginRules } from "../validations/auth.validations";
 import { login, refresh } from "../controllers/auth.controller";
 import { validateAccessToken } from "../middlewares/auth/jwt";
 import profileRouter from "./profile";
-import photosRouter from "./photos";
-import albumsRouter from "./albums";
+import photosRouter from "./photo";
+import albumsRouter from "./album";
 
 const router = express.Router();
 

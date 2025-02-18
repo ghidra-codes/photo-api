@@ -8,19 +8,17 @@ import { UpdateUserRequest } from "../types/user.types";
 const router = express.Router();
 
 /**
- * Get user profile
+ * GET /profile
+ *
+ * Get a user profile
  */
 router.get("/", getProfile);
 
 /**
+ * PATCH /profile
+ *
  * Update user profile
  */
-router.patch(
-	"/",
-	validateNonEmptyBody<UpdateUserRequest>,
-	updateUserRules,
-	validateRequest,
-	updateProfile
-);
+router.patch("/", validateNonEmptyBody<UpdateUserRequest>, updateUserRules, validateRequest, updateProfile);
 
 export default router;

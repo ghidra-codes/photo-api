@@ -1,3 +1,4 @@
+import bcrypt from "bcrypt";
 import Debug from "debug";
 import { Request, Response } from "express";
 
@@ -30,4 +31,20 @@ export const extractAndValidateAuthHeader = (req: Request, res: Response, expect
 	}
 
 	return payload;
+};
+
+/**
+ * Compares a plaintext password with a hashed password and returns whether they match.
+ *
+ * @param password
+ * @param hashedPassword
+ * @returns A boolean indicating if password is correct.
+ */
+export const isPasswordCorrect = async (password: string, hashedPassword: string) => {
+	try {
+		return await bcrypt.compare(password, hashedPassword);
+	} catch (err) {
+		debug("Error when comparing passwords", err);
+		return false;
+	}
 };

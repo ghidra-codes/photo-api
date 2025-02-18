@@ -3,9 +3,9 @@ import { Request, Response } from "express";
 import jwt, { TokenExpiredError } from "jsonwebtoken";
 import { StringValue } from "ms";
 import { matchedData } from "express-validator";
+import { isPasswordCorrect } from "../helpers/auth.helper";
 import { getUserByEmail, getUserById } from "../services/user.services";
 import { JwtAccessTokenPayload, JwtRefreshTokenPayload } from "../types/jwt.types";
-import { isPasswordCorrect } from "../helpers/auth.utils";
 import { ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET } from "../config";
 
 // New debug instance
