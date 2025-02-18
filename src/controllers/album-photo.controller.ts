@@ -60,7 +60,10 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 	try {
 		const updatedAlbum = await addPhotoToAlbum(req.user.id, albumId, req.body);
 
-		res.status(201).send({ status: "success", data: updatedAlbum });
+		res.status(201).send({
+			status: "success",
+			data: updatedAlbum,
+		});
 	} catch (err) {
 		debug("Error when trying to link photo to album: %O", err);
 		const { status_code, body } = handlePrismaError(err, "One or more photos");

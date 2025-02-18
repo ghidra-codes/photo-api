@@ -23,7 +23,9 @@ export const validateAccessToken = async (req: Request, res: Response, next: Nex
 		debug("Authentication token is missing or invalid.", err);
 		res.status(401).send({
 			status: "fail",
-			data: { message: "Missing or invalid authentication token" },
+			data: {
+				message: "Missing or invalid authentication token",
+			},
 		});
 
 		return;

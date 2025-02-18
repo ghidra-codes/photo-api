@@ -34,7 +34,9 @@ export const login = async (req: Request, res: Response) => {
 		debug("Authorization failed for user %s", email);
 		res.status(401).send({
 			status: "fail",
-			data: { message: "No account found with that email address" },
+			data: {
+				message: "No account found with that email address",
+			},
 		});
 		return;
 	}
@@ -45,7 +47,9 @@ export const login = async (req: Request, res: Response) => {
 			debug("Authorization failed for user %s", email);
 			res.status(401).send({
 				status: "fail",
-				data: { message: "Password was incorrect. Please try again" },
+				data: {
+					message: "Password was incorrect. Please try again",
+				},
 			});
 			return;
 		}
@@ -53,7 +57,7 @@ export const login = async (req: Request, res: Response) => {
 		debug("Error occurred while comparing passwords for user %s: %O", email, err);
 		res.status(500).send({
 			status: "error",
-			data: { message: "Internal server error" },
+			message: "Internal server error",
 		});
 		return;
 	}
@@ -101,7 +105,9 @@ export const refresh = async (req: Request, res: Response) => {
 		debug("No refresh token found in cookies");
 		res.status(401).send({
 			status: "fail",
-			data: { message: "Refresh token is required" },
+			data: {
+				message: "Refresh token is required",
+			},
 		});
 		return;
 	}
@@ -116,14 +122,18 @@ export const refresh = async (req: Request, res: Response) => {
 		if (err instanceof TokenExpiredError) {
 			res.status(401).send({
 				status: "fail",
-				data: { message: "Refresh token has expired" },
+				data: {
+					message: "Refresh token has expired",
+				},
 			});
 			return;
 		}
 
 		res.status(401).send({
 			status: "fail",
-			data: { message: "Invalid refresh token" },
+			data: {
+				message: "Invalid refresh token",
+			},
 		});
 		return;
 	}
@@ -134,7 +144,9 @@ export const refresh = async (req: Request, res: Response) => {
 		debug("User with id %d does not exist", refresh_payload.id);
 		res.status(404).send({
 			status: "fail",
-			data: { message: "User not found" },
+			data: {
+				message: "User not found",
+			},
 		});
 		return;
 	}

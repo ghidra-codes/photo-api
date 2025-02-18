@@ -25,7 +25,9 @@ export const getProfile = async (req: Request, res: Response) => {
 	if (!user) {
 		res.status(404).send({
 			status: "fail",
-			data: { message: "User not found" },
+			data: {
+				message: "User not found",
+			},
 		});
 		return;
 	}
