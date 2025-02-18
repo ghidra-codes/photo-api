@@ -5,7 +5,7 @@ dotenv.config();
 
 import { ValidateEnvVariables } from "./src/helpers/validate.env";
 
-// Checking that crucial environment variables exist
+// Ensure essential environment variables exist; fail gracefully if missing.
 ValidateEnvVariables("ACCESS_TOKEN_SECRET", "REFRESH_TOKEN_SECRET", "DATABASE_URL");
 
 import app from "./src/app";

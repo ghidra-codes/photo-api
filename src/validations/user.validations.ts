@@ -1,6 +1,9 @@
 import { body } from "express-validator";
 import { isEmailAvailable } from "./custom.validations";
 
+/**
+ * Validation rules for user registration.
+ */
 export const registerUserRules = [
 	body("first_name")
 		.isString()
@@ -18,13 +21,7 @@ export const registerUserRules = [
 		.isLength({ min: 3, max: 191 })
 		.withMessage("Last name has to be 3-191 chars"),
 
-	body("email")
-		.trim()
-		.isEmail()
-		.withMessage("Email has to be a valid email address")
-		.bail()
-		.custom(isEmailAvailable)
-		.withMessage("Email already exists"),
+	body("email").trim().isEmail().withMessage("Email has to be a valid email address").bail().custom(isEmailAvailable).withMessage("Email already exists"),
 
 	body("password")
 		.isString()
@@ -37,6 +34,9 @@ export const registerUserRules = [
 		.withMessage("Password cannot contain spaces"),
 ];
 
+/**
+ * Validation rules for updating a user profile.
+ */
 export const updateUserRules = [
 	body("first_name")
 		.optional()

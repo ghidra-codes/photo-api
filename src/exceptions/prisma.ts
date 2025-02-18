@@ -11,6 +11,14 @@ interface PrismaErrorResponse {
 	};
 }
 
+/**
+ * Handles Prisma-related errors and returns an appropriate HTTP response.
+ *
+ * - Supports optional `recordName` for more descriptive error messages.
+ *
+ * @param err - The error to handle.
+ * @param recordName - Optional name of the record for "not found" errors.
+ */
 export const handlePrismaError = (err: unknown, recordName?: string): PrismaErrorResponse => {
 	if (err instanceof PrismaClientInitializationError) {
 		return {
@@ -26,7 +34,7 @@ export const handlePrismaError = (err: unknown, recordName?: string): PrismaErro
 		} else if (err.code === "P2025") {
 			return {
 				status_code: 404,
-				body: { status: "fail", data: { message: recordName ? `${recordName} not Found` : "Not found" } },
+				body: { status: "fail", data: { message: recordName ? `${recordName} not found` : "Not found" } },
 			};
 		}
 	} else if (err instanceof PrismaClientValidationError) {

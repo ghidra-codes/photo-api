@@ -1,5 +1,8 @@
 import { body } from "express-validator";
 
+/**
+ * Validation rules for creating and updating a album.
+ */
 export const AlbumRules = [
 	body("title")
 		.isString()
