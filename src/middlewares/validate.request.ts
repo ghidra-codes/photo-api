@@ -19,7 +19,7 @@ export const validateRequest = (req: Request, res: Response, next: NextFunction)
 		return;
 	}
 
-	if (!Object.keys(req.body).length) {
+	if (["POST", "PATCH"].includes(req.method) && !Object.keys(req.body).length) {
 		res.status(400).send({
 			status: "fail",
 			data: {

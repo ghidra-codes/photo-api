@@ -32,8 +32,8 @@ export const isEmailAvailable = async (email: string) => {
 export const containsId = (body: PhotoId | PhotoId[]): boolean => {
 	// If body is an array, check every item for a valid "id"
 	if (Array.isArray(body)) {
-		return body.every((item) => "id" in item && Number.isInteger(item.id));
+		return body.every((item) => typeof item === "object" && "id" in item && Number.isInteger(item.id));
 	}
 	// If body is a single object, check for a valid "id"
-	return "id" in body && Number.isInteger(body.id);
+	return typeof body === "object" && "id" in body && Number.isInteger(body.id);
 };

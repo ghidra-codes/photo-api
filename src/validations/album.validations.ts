@@ -16,6 +16,9 @@ export const AlbumRules = [
 		.withMessage("Title must be between 3 and 191 characters"),
 ];
 
+/**
+ * Validation rules for linking photo(s) to a album.
+ */
 export const LinkRequestRules = [
 	body().custom((value: PhotoId | PhotoId[]) => {
 		if (!containsId(value)) {
