@@ -28,11 +28,11 @@ export const LinkRequestRules = [
 	}),
 
 	(req: Request<{ albumId: number }, void, PhotoId | PhotoId[]>, res: Response, next: NextFunction) => {
-		const errors = validationResult(req);
-		if (!errors.isEmpty()) {
+		const validationErrors = validationResult(req);
+		if (!validationErrors.isEmpty()) {
 			res.status(400).send({
 				status: "fail",
-				data: errors.array(),
+				data: validationErrors.array(),
 			});
 			return;
 		}
