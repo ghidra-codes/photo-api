@@ -29,9 +29,11 @@ interface LoginRequestBody {
 export const login = async (req: Request, res: Response) => {
 	const { email, password }: LoginRequestBody = matchedData(req);
 
+	// Verify user existence and check password validity
 	const user = await getUserByEmail(email);
 	const isPasswordValid = user ? await isPasswordCorrect(password, user.password) : false;
 
+	// Deny access if user doesn't exist or the password is incorrect
 	if (!user || !isPasswordValid) {
 		debug("Authorization failed for user %s", email);
 		res.status(401).send({
@@ -96,10 +98,12 @@ export const refresh = async (req: Request, res: Response) => {
 	let refresh_payload: JwtRefreshTokenPayload;
 
 	try {
+		// Verify and decode the refresh token
 		refresh_payload = jwt.verify(refresh_token, REFRESH_TOKEN_SECRET) as JwtRefreshTokenPayload;
 	} catch (err) {
 		debug("JWT Refresh Verify failed: %O", err);
 
+		// Handle expired or invalid token errors
 		if (err instanceof TokenExpiredError) {
 			res.status(401).send({
 				status: "fail",
@@ -119,6 +123,7 @@ export const refresh = async (req: Request, res: Response) => {
 		return;
 	}
 
+	// Retrieve user based on decoded token
 	const user = await getUserById(refresh_payload.id);
 
 	if (!user) {
@@ -132,6 +137,7 @@ export const refresh = async (req: Request, res: Response) => {
 		return;
 	}
 
+	// Generate a new access token for authenticated user
 	const access_payload: JwtAccessTokenPayload = {
 		id: user.id,
 		first_name: user.first_name,
@@ -143,6 +149,7 @@ export const refresh = async (req: Request, res: Response) => {
 		expiresIn: ACCESS_TOKEN_LIFETIME,
 	});
 
+	// Send new access token as a response
 	res.send({
 		status: "success",
 		data: {

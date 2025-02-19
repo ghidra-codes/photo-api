@@ -28,6 +28,7 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 		return;
 	}
 
+	// Ensure the album exists and belongs to the authenticated user
 	try {
 		await getAlbum(req.user.id, albumId);
 	} catch (err) {
@@ -37,6 +38,7 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 		return;
 	}
 
+	// Ensure the request body is not empty
 	if (!Object.keys(req.body).length) {
 		res.status(400).send({
 			status: "fail",
@@ -47,6 +49,7 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 		return;
 	}
 
+	// Validate that the request body contains a photo ID or an array of IDs
 	if (!containsId(req.body)) {
 		res.status(400).send({
 			status: "fail",
@@ -57,6 +60,7 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 		return;
 	}
 
+	// Attempt to link the photo(s) to the album
 	try {
 		const updatedAlbum = await addPhotoToAlbum(req.user.id, albumId, req.body);
 
@@ -102,6 +106,7 @@ export const unlink = async (req: Request, res: Response) => {
 		return;
 	}
 
+	// Ensure the album exists and belongs to the authenticated user
 	try {
 		await getAlbum(req.user.id, albumId);
 	} catch (err) {
@@ -111,6 +116,7 @@ export const unlink = async (req: Request, res: Response) => {
 		return;
 	}
 
+	// Ensure the photo exists and attempt to unlink it from the album
 	try {
 		await getPhoto(req.user.id, photoId);
 		await deletePhotoFromAlbum(req.user.id, albumId, photoId);

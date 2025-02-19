@@ -54,6 +54,8 @@ export const updateProfile = async (req: Request, res: Response) => {
 	const userId = req.user.id;
 
 	const validatedData: UpdateUserRequest = matchedData(req);
+
+	// Hash password if provided in the update
 	if (validatedData.password) {
 		validatedData.password = await bcrypt.hash(validatedData.password, SALT_ROUNDS);
 	}

@@ -18,8 +18,6 @@ const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;
 export const register = async (req: Request, res: Response) => {
 	const validatedData: RegisterUserRequest = matchedData(req);
 
-	debug(validatedData);
-
 	const hashed_password = await bcrypt.hash(validatedData.password, SALT_ROUNDS);
 
 	try {
