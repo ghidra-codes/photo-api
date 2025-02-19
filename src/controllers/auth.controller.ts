@@ -30,34 +30,15 @@ export const login = async (req: Request, res: Response) => {
 	const { email, password }: LoginRequestBody = matchedData(req);
 
 	const user = await getUserByEmail(email);
-	if (!user) {
+	const isPasswordValid = user ? await isPasswordCorrect(password, user.password) : false;
+
+	if (!user || !isPasswordValid) {
 		debug("Authorization failed for user %s", email);
 		res.status(401).send({
 			status: "fail",
 			data: {
-				message: "No account found with that email address",
+				message: "Authentication failed. Email or password is incorrect.",
 			},
-		});
-		return;
-	}
-
-	try {
-		const isPasswordValid = await isPasswordCorrect(password, user.password);
-		if (!isPasswordValid) {
-			debug("Authorization failed for user %s", email);
-			res.status(401).send({
-				status: "fail",
-				data: {
-					message: "Password was incorrect. Please try again",
-				},
-			});
-			return;
-		}
-	} catch (err) {
-		debug("Error occurred while comparing passwords for user %s: %O", email, err);
-		res.status(500).send({
-			status: "error",
-			message: "Internal server error",
 		});
 		return;
 	}
