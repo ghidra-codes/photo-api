@@ -31,21 +31,22 @@ CREATE TABLE `Photo` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `PhotoToAlbum` (
-    `albumId` INTEGER UNSIGNED NOT NULL,
-    `photoId` INTEGER UNSIGNED NOT NULL,
+CREATE TABLE `_AlbumPhotos` (
+    `A` INTEGER UNSIGNED NOT NULL,
+    `B` INTEGER UNSIGNED NOT NULL,
 
-    PRIMARY KEY (`photoId`, `albumId`)
+    UNIQUE INDEX `_AlbumPhotos_AB_unique`(`A`, `B`),
+    INDEX `_AlbumPhotos_B_index`(`B`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- AddForeignKey
-ALTER TABLE `Album` ADD CONSTRAINT `Album_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `Album` ADD CONSTRAINT `Album_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `Photo` ADD CONSTRAINT `Photo_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `Photo` ADD CONSTRAINT `Photo_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `PhotoToAlbum` ADD CONSTRAINT `PhotoToAlbum_photoId_fkey` FOREIGN KEY (`photoId`) REFERENCES `Photo`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `_AlbumPhotos` ADD CONSTRAINT `_AlbumPhotos_A_fkey` FOREIGN KEY (`A`) REFERENCES `Album`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `PhotoToAlbum` ADD CONSTRAINT `PhotoToAlbum_albumId_fkey` FOREIGN KEY (`albumId`) REFERENCES `Album`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `_AlbumPhotos` ADD CONSTRAINT `_AlbumPhotos_B_fkey` FOREIGN KEY (`B`) REFERENCES `Photo`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
