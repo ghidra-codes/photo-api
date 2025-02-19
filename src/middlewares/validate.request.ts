@@ -9,7 +9,7 @@ import { NextFunction } from "express";
  *
  * If the body is empty, it sends a `400` response with an error message.
  */
-export const validateRequest = (req: Request, res: Response, next: NextFunction) => {
+export const validateRequest = (req: Request<{}, {}, Record<string, unknown>>, res: Response, next: NextFunction) => {
 	const validationErrors = validationResult(req);
 	if (!validationErrors.isEmpty()) {
 		res.status(400).send({
