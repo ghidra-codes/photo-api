@@ -1,7 +1,7 @@
 import express from "express";
 import { index, show, store, update, destroy } from "../controllers/album.controller";
 import { validateRequest } from "../middlewares/validate.request";
-import { AlbumRules } from "../validations/album.validations";
+import { AlbumRules, LinkRequestRules } from "../validations/album.validations";
 import { link, unlink } from "../controllers/album-photo.controller";
 
 /**
@@ -49,7 +49,7 @@ router.delete("/:albumId", destroy);
  *
  * Add photo(s) to a album
  */
-router.post("/:albumId/photos", link);
+router.post("/:albumId/photos", LinkRequestRules, link);
 
 /**
  * DELETE /albums/:albumId/photos/:photoId

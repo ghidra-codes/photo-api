@@ -4,7 +4,6 @@ import { handlePrismaError } from "../exceptions/prisma";
 import { PhotoId } from "../types/photo.types";
 import { getPhoto } from "../services/photo.services";
 import { addPhotoToAlbum, deletePhotoFromAlbum, getAlbum } from "../services/album.services";
-import { containsId } from "../helpers/validate.id";
 
 // Create a new debug instance
 const debug = Debug("api-uppgift-1:album-photo.controller");
@@ -35,28 +34,6 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 		debug("Error when trying to get album: %O", err);
 		const { status_code, body } = handlePrismaError(err, "Album");
 		res.status(status_code).send(body);
-		return;
-	}
-
-	// Ensure the request body is not empty
-	if (!Object.keys(req.body).length) {
-		res.status(400).send({
-			status: "fail",
-			data: {
-				message: "Request body cannot be empty",
-			},
-		});
-		return;
-	}
-
-	// Validate that the request body contains a photo ID or an array of IDs
-	if (!containsId(req.body)) {
-		res.status(400).send({
-			status: "fail",
-			data: {
-				message: "Request body must contain { id: number }, either as a single object or an array of objects",
-			},
-		});
 		return;
 	}
 

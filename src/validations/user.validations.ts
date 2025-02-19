@@ -44,6 +44,8 @@ export const registerUserRules = [
  * Validation rules for updating a user profile.
  */
 export const updateUserRules = [
+	body().notEmpty().withMessage("Request body cannot be empty"),
+
 	body("first_name")
 		.optional()
 		.isString()

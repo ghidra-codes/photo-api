@@ -1,4 +1,5 @@
 import { getUserByEmail } from "../services/user.services";
+import { PhotoId } from "../types/photo.types";
 
 /**
  * Checks if an email is available.
@@ -7,7 +8,7 @@ import { getUserByEmail } from "../services/user.services";
  * Throws an error if the email is already in use.
  *
  * @param email - The email to check.
- * @returns {Promise<true>} Resolves if the email is available.
+ * @returns Promise<true> resolves if the email is available.
  */
 export const isEmailAvailable = async (email: string) => {
 	const lowercaseEmail = email.toLowerCase();
@@ -18,4 +19,21 @@ export const isEmailAvailable = async (email: string) => {
 	}
 
 	return true;
+};
+
+/**
+ * Checks whether the request body contains an "id" key with a number value.
+ *
+ * Supports both a single object and an array of objects.
+ *
+ * @param body
+ * @returns A boolean indicating if all objects contain an "id" key with a number value.
+ */
+export const containsId = (body: PhotoId | PhotoId[]): boolean => {
+	// If body is an array, check every item for a valid "id"
+	if (Array.isArray(body)) {
+		return body.every((item) => "id" in item && Number.isInteger(item.id));
+	}
+	// If body is a single object, check for a valid "id"
+	return "id" in body && Number.isInteger(body.id);
 };

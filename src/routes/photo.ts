@@ -2,8 +2,6 @@ import express from "express";
 import { index, show, store, update, destroy } from "../controllers/photo.controller";
 import { createPhotoRules, updatePhotoRules } from "../validations/photo.validations";
 import { validateRequest } from "../middlewares/validate.request";
-import { validateNonEmptyBody } from "../middlewares/validate.body";
-import { UpdatePhotoRequest } from "../types/photo.types";
 
 /**
  * Router for handling user photo-related requests.
@@ -36,7 +34,7 @@ router.post("/", createPhotoRules, validateRequest, store);
  *
  * Update a photo
  */
-router.patch("/:photoId", validateNonEmptyBody<UpdatePhotoRequest>, updatePhotoRules, validateRequest, update);
+router.patch("/:photoId", updatePhotoRules, validateRequest, update);
 
 /**
  * DELETE /photos/:photoId
