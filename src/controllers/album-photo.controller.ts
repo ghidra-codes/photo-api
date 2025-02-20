@@ -4,6 +4,7 @@ import { handlePrismaError } from "../exceptions/prisma";
 import { PhotoId } from "../types/photo.types";
 import { getPhoto } from "../services/photo.services";
 import { addPhotoToAlbum, deletePhotoFromAlbum, getAlbum } from "../services/album.services";
+import { checkPhotoOwner } from "../validations/custom.validations";
 
 // Create a new debug instance
 const debug = Debug("api-uppgift-1:album-photo.controller");
@@ -34,6 +35,20 @@ export const link = async (req: Request<{ albumId: number }, void, PhotoId | Pho
 		debug("Error when trying to get album: %O", err);
 		const { status_code, body } = handlePrismaError(err, "Album");
 		res.status(status_code).send(body);
+		return;
+	}
+
+	// Ensure provided photos belong to the user trying to add them to their album
+	try {
+		await checkPhotoOwner(req.user.id, req.body);
+	} catch (err) {
+		debug("Error when validating photo ownership: %O", err);
+		res.status(403).send({
+			status: "fail",
+			data: {
+				message: "You do not own one or more of the provided photos.",
+			},
+		});
 		return;
 	}
 

@@ -72,6 +72,17 @@ export const deleteAlbum = async (userId: number, albumId: number) => {
  * Adds photo(s) to a specific album for a user.
  */
 export const addPhotoToAlbum = async (userId: number, albumId: number, photoIdOrIds: PhotoId | PhotoId[]) => {
+	const photoIds = Array.isArray(photoIdOrIds) ? photoIdOrIds : [photoIdOrIds];
+
+	for (const photoId of photoIds) {
+		const photo = await prisma.photo.findUnique({
+			where: { id: photoId.id },
+		});
+
+		if (!photo || photo.userId !== userId) {
+			throw new Error(`Photo with ID ${photoId.id} does not belong to the user with ID ${userId}.`);
+		}
+	}
 	return prisma.album.update({
 		where: {
 			id: albumId,

@@ -1,5 +1,6 @@
 import { getUserByEmail } from "../services/user.services";
 import { PhotoId } from "../types/photo.types";
+import { getPhoto } from "../services/photo.services";
 
 /**
  * Checks if an email is available.
@@ -36,4 +37,22 @@ export const containsId = (body: PhotoId | PhotoId[]): boolean => {
 	}
 	// If body is a single object, check for a valid "id"
 	return typeof body === "object" && "id" in body && Number.isInteger(body.id);
+};
+
+/**
+ * Checks that the provided photo(s) belong to the specified user.
+ *
+ * @param userId - The ID of the user to validate against.
+ * @param photoIdOrIds - A single `PhotoId` or an array of `PhotoId`s to check.
+ */
+export const checkPhotoOwner = async (userId: number, photoIdOrIds: PhotoId | PhotoId[]) => {
+	const photoIds = Array.isArray(photoIdOrIds) ? photoIdOrIds : [photoIdOrIds];
+
+	for (const photoId of photoIds) {
+		const photo = await getPhoto(userId, photoId.id);
+
+		if (!photo || photo.userId !== userId) {
+			throw new Error(`Photo with ID ${photoId.id} does not belong to the user with ID ${userId}.`);
+		}
+	}
 };
