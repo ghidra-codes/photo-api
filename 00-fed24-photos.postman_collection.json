@@ -1,7 +1,7 @@
 {
 	"info": {
 		"_postman_id": "ecf31c32-67db-45be-ada7-09e7c1ea3f57",
-		"name": "00-fed24-phones",
+		"name": "00-fed24-photos",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "40416169"
 	},
@@ -19,12 +19,8 @@
 								"header": [],
 								"url": {
 									"raw": "{{API_HOST}}/profile",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"profile"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["profile"]
 								}
 							},
 							"response": []
@@ -45,12 +41,8 @@
 								},
 								"url": {
 									"raw": "{{API_HOST}}/profile",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"profile"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["profile"]
 								}
 							},
 							"response": []
@@ -67,12 +59,8 @@
 								"header": [],
 								"url": {
 									"raw": "{{API_HOST}}/photos",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"photos"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["photos"]
 								}
 							},
 							"response": []
@@ -84,13 +72,8 @@
 								"header": [],
 								"url": {
 									"raw": "{{API_HOST}}/photos/13",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"photos",
-										"13"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["photos", "13"]
 								}
 							},
 							"response": []
@@ -111,12 +94,8 @@
 								},
 								"url": {
 									"raw": "{{API_HOST}}/photos",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"photos"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["photos"]
 								}
 							},
 							"response": []
@@ -137,13 +116,8 @@
 								},
 								"url": {
 									"raw": "{{API_HOST}}/photos/4",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"photos",
-										"4"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["photos", "4"]
 								}
 							},
 							"response": []
@@ -155,13 +129,8 @@
 								"header": [],
 								"url": {
 									"raw": "{{API_HOST}}/photos/6",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"photos",
-										"6"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["photos", "6"]
 								}
 							},
 							"response": []
@@ -178,12 +147,8 @@
 								"header": [],
 								"url": {
 									"raw": "{{API_HOST}}/albums",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"albums"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["albums"]
 								}
 							},
 							"response": []
@@ -195,13 +160,8 @@
 								"header": [],
 								"url": {
 									"raw": "{{API_HOST}}/albums/1",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"albums",
-										"1"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["albums", "1"]
 								}
 							},
 							"response": []
@@ -222,12 +182,8 @@
 								},
 								"url": {
 									"raw": "{{API_HOST}}/albums",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"albums"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["albums"]
 								}
 							},
 							"response": []
@@ -248,13 +204,8 @@
 								},
 								"url": {
 									"raw": "{{API_HOST}}/albums/1",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"albums",
-										"1"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["albums", "1"]
 								}
 							},
 							"response": []
@@ -266,13 +217,8 @@
 								"header": [],
 								"url": {
 									"raw": "{{API_HOST}}/albums/4",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"albums",
-										"4"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["albums", "4"]
 								}
 							},
 							"response": []
@@ -298,14 +244,8 @@
 								},
 								"url": {
 									"raw": "{{API_HOST}}/albums/1/photos",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"albums",
-										"1",
-										"photos"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["albums", "1", "photos"]
 								}
 							},
 							"response": []
@@ -326,14 +266,8 @@
 								},
 								"url": {
 									"raw": "{{API_HOST}}/albums/2/photos",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"albums",
-										"2",
-										"photos"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["albums", "2", "photos"]
 								}
 							},
 							"response": []
@@ -345,15 +279,8 @@
 								"header": [],
 								"url": {
 									"raw": "{{API_HOST}}/albums/7/photos/16",
-									"host": [
-										"{{API_HOST}}"
-									],
-									"path": [
-										"albums",
-										"7",
-										"photos",
-										"16"
-									]
+									"host": ["{{API_HOST}}"],
+									"path": ["albums", "7", "photos", "16"]
 								}
 							},
 							"response": []
@@ -377,9 +304,7 @@
 					"script": {
 						"type": "text/javascript",
 						"packages": {},
-						"exec": [
-							""
-						]
+						"exec": [""]
 					}
 				},
 				{
@@ -387,9 +312,7 @@
 					"script": {
 						"type": "text/javascript",
 						"packages": {},
-						"exec": [
-							""
-						]
+						"exec": [""]
 					}
 				}
 			]
@@ -408,13 +331,9 @@
 								"url": {
 									"raw": "http://localhost:3000/profile",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"profile"
-									]
+									"path": ["profile"]
 								}
 							},
 							"response": []
@@ -436,13 +355,9 @@
 								"url": {
 									"raw": "http://localhost:3000/profile",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"profile"
-									]
+									"path": ["profile"]
 								}
 							},
 							"response": []
@@ -460,13 +375,9 @@
 								"url": {
 									"raw": "http://localhost:3000/photos",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"photos"
-									]
+									"path": ["photos"]
 								}
 							},
 							"response": []
@@ -479,14 +390,9 @@
 								"url": {
 									"raw": "http://localhost:3000/photos/9",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"photos",
-										"9"
-									]
+									"path": ["photos", "9"]
 								}
 							},
 							"response": []
@@ -508,13 +414,9 @@
 								"url": {
 									"raw": "http://localhost:3000/photos",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"photos"
-									]
+									"path": ["photos"]
 								}
 							},
 							"response": []
@@ -536,14 +438,9 @@
 								"url": {
 									"raw": "http://localhost:3000/photos/18",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"photos",
-										"18"
-									]
+									"path": ["photos", "18"]
 								}
 							},
 							"response": []
@@ -556,14 +453,9 @@
 								"url": {
 									"raw": "http://localhost:3000/photos/4",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"photos",
-										"4"
-									]
+									"path": ["photos", "4"]
 								}
 							},
 							"response": []
@@ -581,13 +473,9 @@
 								"url": {
 									"raw": "http://localhost:3000/albums",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"albums"
-									]
+									"path": ["albums"]
 								}
 							},
 							"response": []
@@ -600,14 +488,9 @@
 								"url": {
 									"raw": "http://localhost:3000/albums/1",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"albums",
-										"1"
-									]
+									"path": ["albums", "1"]
 								}
 							},
 							"response": []
@@ -629,13 +512,9 @@
 								"url": {
 									"raw": "http://localhost:3000/albums",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"albums"
-									]
+									"path": ["albums"]
 								}
 							},
 							"response": []
@@ -657,14 +536,9 @@
 								"url": {
 									"raw": "http://localhost:3000/albums/5",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"albums",
-										"5"
-									]
+									"path": ["albums", "5"]
 								}
 							},
 							"response": []
@@ -686,14 +560,9 @@
 								"url": {
 									"raw": "http://localhost:3000/albums/4",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"albums",
-										"4"
-									]
+									"path": ["albums", "4"]
 								}
 							},
 							"response": []
@@ -720,15 +589,9 @@
 								"url": {
 									"raw": "http://localhost:3000/albums/9/photos",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"albums",
-										"9",
-										"photos"
-									]
+									"path": ["albums", "9", "photos"]
 								}
 							},
 							"response": []
@@ -750,15 +613,9 @@
 								"url": {
 									"raw": "http://localhost:3000/albums/4/photos",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"albums",
-										"4",
-										"photos"
-									]
+									"path": ["albums", "4", "photos"]
 								}
 							},
 							"response": []
@@ -780,16 +637,9 @@
 								"url": {
 									"raw": "http://localhost:3000/albums/3/photos/14",
 									"protocol": "http",
-									"host": [
-										"localhost"
-									],
+									"host": ["localhost"],
 									"port": "3000",
-									"path": [
-										"albums",
-										"3",
-										"photos",
-										"14"
-									]
+									"path": ["albums", "3", "photos", "14"]
 								}
 							},
 							"response": []
@@ -813,9 +663,7 @@
 					"script": {
 						"type": "text/javascript",
 						"packages": {},
-						"exec": [
-							""
-						]
+						"exec": [""]
 					}
 				},
 				{
@@ -823,9 +671,7 @@
 					"script": {
 						"type": "text/javascript",
 						"packages": {},
-						"exec": [
-							""
-						]
+						"exec": [""]
 					}
 				}
 			]
@@ -849,12 +695,8 @@
 				},
 				"url": {
 					"raw": "{{API_HOST}}/register",
-					"host": [
-						"{{API_HOST}}"
-					],
-					"path": [
-						"register"
-					]
+					"host": ["{{API_HOST}}"],
+					"path": ["register"]
 				}
 			},
 			"response": []
@@ -878,12 +720,8 @@
 				},
 				"url": {
 					"raw": "{{API_HOST}}/register",
-					"host": [
-						"{{API_HOST}}"
-					],
-					"path": [
-						"register"
-					]
+					"host": ["{{API_HOST}}"],
+					"path": ["register"]
 				}
 			},
 			"response": []
@@ -907,12 +745,8 @@
 				},
 				"url": {
 					"raw": "{{API_HOST}}/login",
-					"host": [
-						"{{API_HOST}}"
-					],
-					"path": [
-						"login"
-					]
+					"host": ["{{API_HOST}}"],
+					"path": ["login"]
 				}
 			},
 			"response": []
@@ -936,12 +770,8 @@
 				},
 				"url": {
 					"raw": "{{API_HOST}}/login",
-					"host": [
-						"{{API_HOST}}"
-					],
-					"path": [
-						"login"
-					]
+					"host": ["{{API_HOST}}"],
+					"path": ["login"]
 				}
 			},
 			"response": []
@@ -956,12 +786,8 @@
 				"header": [],
 				"url": {
 					"raw": "{{API_HOST}}/refresh",
-					"host": [
-						"{{API_HOST}}"
-					],
-					"path": [
-						"refresh"
-					]
+					"host": ["{{API_HOST}}"],
+					"path": ["refresh"]
 				}
 			},
 			"response": []
@@ -973,9 +799,7 @@
 			"script": {
 				"type": "text/javascript",
 				"packages": {},
-				"exec": [
-					""
-				]
+				"exec": [""]
 			}
 		},
 		{
@@ -983,9 +807,7 @@
 			"script": {
 				"type": "text/javascript",
 				"packages": {},
-				"exec": [
-					""
-				]
+				"exec": [""]
 			}
 		}
 	],
