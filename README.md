@@ -1,5 +1,3 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/vhkDf65e)
-
 # Photo API 📸
 
 A RESTful API for managing photos and albums with user authentication. This is a **school project** built as part of the FED24 API Development course.
